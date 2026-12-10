@@ -1,0 +1,161 @@
+/* Platform guide pages (assets/guides/*.html) */
+.guide-steps {
+  border-top: 1px solid var(--ink);
+}
+
+.guide-step {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  padding: clamp(1.4rem, 3vw, 2.4rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-step__num {
+  padding-top: 0.35rem;
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+}
+
+.guide-step__title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  font-stretch: 88%;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.guide-step p {
+  max-width: 62ch;
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.guide-step ul {
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-step li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.guide-step li + li {
+  margin-top: 0.4rem;
+}
+
+.guide-step li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.guide-note {
+  max-width: 62ch;
+  margin: 0.7rem 0 0;
+  padding: 0.55rem 0.9rem;
+  border-left: 3px solid var(--signal);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.guide-note strong {
+  color: var(--ink);
+}
+
+.guide-shots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Bilingual screenshot pairs: the hidden language is removed by the
+   global html[lang] rule (display: none !important); the visible one
+   lets its images join the grid directly. */
+.guide-shots > .lang-zh,
+.guide-shots > .lang-en {
+  display: contents;
+}
+
+/* Screenshot placeholder: replace this div with
+   <img class="guide-img" src="../img/guides/<platform>/<file>.png" alt="..." loading="lazy">
+   once the screenshots are added under assets/img/guides/<platform>/. */
+.guide-shot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.guide-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: zoom-in;
+}
+
+/* Click-to-zoom lightbox (assets/js/guides.js) */
+.guide-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: rgba(17, 17, 15, 0.88);
+  cursor: zoom-out;
+}
+
+.guide-lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+body.guide-lightbox-open {
+  overflow: hidden;
+}
+
+.guide-back {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+@media (max-width: 720px) {
+  .guide-step {
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.8rem 1rem;
+  }
+
+  .guide-step__num {
+    padding-top: 0.2rem;
+  }
+}
