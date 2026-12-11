@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek Harness 使用指南 — Diting鸿蒙性能分析</title>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <meta name="description" content="在 DeepSeek Harness 插件市场安装 npm 插件 dsh-plugin-diting：添加插件、npm 官方源搜索、安装、启用，然后开始分析 .htrace 文件或通过 USB 直连鸿蒙设备抓取 Trace，输出带证据的 HTML 报告。">
+  <link rel="canonical" href="https://diting.work/assets/guides/deepseek-harness.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DeepSeek Harness 使用指南 — Diting鸿蒙性能分析">
+  <meta property="og:description" content="在 DeepSeek Harness 插件市场安装 dsh-plugin-diting，使用 Diting 完成鸿蒙应用性能分析。">
+  <meta property="og:url" content="https://diting.work/assets/guides/deepseek-harness.html">
+  <meta property="og:image" content="https://diting.work/assets/img/diting-chinese-poster.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="../fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var queryLang = new URLSearchParams(location.search).get("lang");
+        var storedLang = localStorage.getItem("diting-lang");
+        if (queryLang === "en" || (!queryLang && storedLang === "en")) {
+          document.documentElement.lang = "en";
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css?v=20261125-8">
+  <link rel="stylesheet" href="../css/redesign.css?v=20261125-8">
+  <link rel="stylesheet" href="../css/theme.css?v=20261125-8">
+  <link rel="stylesheet" href="../css/chrome.css?v=20261125-8">
+  <link rel="stylesheet" href="../css/clean.css?v=20261125-8">
+  <link rel="stylesheet" href="../css/polish.css?v=20261125-8">
+  <link rel="stylesheet" href="../css/guides.css?v=20261208-1">
+</head>
+<body data-page="guide-dsh" data-title-zh="DeepSeek Harness 使用指南 — Diting鸿蒙性能分析" data-title-en="DeepSeek Harness guide — Diting">
+  <a class="skip-link" href="#main"><span class="lang-zh" lang="zh-CN">跳到主要内容</span><span class="lang-en" lang="en">Skip to content</span></a>
+
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <span class="utility-bar__label">HarmonyOS App Performance Analysis</span>
+      <div class="utility-bar__links">
+        <a href="https://www.npmjs.com/package/diting-agents" target="_blank" rel="noopener noreferrer">npm ↗</a>
+        <a href="https://github.com/dt-hapo/dt-hapo.github.io" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="Diting — Home">
+        <img class="brand-logo" src="../img/logo-mark.png" alt="" width="36" height="36">
+        <span class="brand-text">Diting</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="../../index.html"><span class="lang-zh" lang="zh-CN">概览</span><span class="lang-en" lang="en">Overview</span></a>
+        <a class="nav-link" href="../../method.html"><span class="lang-zh" lang="zh-CN">分析</span><span class="lang-en" lang="en">Analysis</span></a>
+        <a class="nav-link" href="../../tools.html"><span class="lang-zh" lang="zh-CN">工具</span><span class="lang-en" lang="en">Tools</span></a>
+        <a class="nav-link nav-link--mobile-install" href="../../install.html"><span class="lang-zh" lang="zh-CN">安装</span><span class="lang-en" lang="en">Install</span></a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-install" href="../../install.html">
+          <span><span class="lang-zh" lang="zh-CN">安装</span><span class="lang-en" lang="en">Install</span></span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language / 语言">
+          <button class="lang-btn" type="button" data-set-lang="zh" aria-pressed="false">中</button>
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        </div>
+        <a class="source-link" href="https://gitcode.com/diting/DitingAgent" target="_blank" rel="noopener noreferrer">GitCode ↗</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="打开导航">
+          <span class="nav-toggle__lines" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <div class="page-hero__body">
+          <h1 id="page-title">
+            <span class="lang-zh" lang="zh-CN">在 DeepSeek Harness 中使用<br>Diting鸿蒙性能分析</span>
+            <span class="lang-en" lang="en">Use Diting in<br>DeepSeek Harness.</span>
+          </h1>
+          <div class="page-hero__aside">
+            <p>
+              <span class="lang-zh" lang="zh-CN">从 DeepSeek Harness 插件市场安装 npm 插件 <code>dsh-plugin-diting</code>，插件负责引导完成接入，并编排标准的鸿蒙应用性能分析流程：Trace 分析、卡顿掉帧、冷启动与内存问题取证，输出带证据的 HTML 报告。</span>
+              <span class="lang-en" lang="en">Install the npm plugin <code>dsh-plugin-diting</code> from the DeepSeek Harness plugin marketplace. The plugin guides the setup and orchestrates the standard HarmonyOS performance analysis workflow: trace analysis, jank and dropped frames, cold start, and memory forensics, producing an evidence-backed HTML report.</span>
+            </p>
+            <a class="link-arrow" href="https://www.npmjs.com/package/dsh-plugin-diting" target="_blank" rel="noopener noreferrer"><span><span class="lang-zh" lang="zh-CN">查看 npm 插件页</span><span class="lang-en" lang="en">View the npm plugin</span></span><span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="guide-steps">
+
+          <div class="guide-step">
+            <span class="guide-step__num">01</span>
+            <div>
+              <h2 class="guide-step__title"><span class="lang-zh" lang="zh-CN">进入插件市场</span><span class="lang-en" lang="en">Open the plugin marketplace</span></h2>
+              <p>
+                <span class="lang-zh" lang="zh-CN">在 DeepSeek Harness 中点击「插件」，进入插件市场。</span>
+                <span class="lang-en" lang="en">In DeepSeek Harness, click “Plugins” to open the plugin marketplace.</span>
+              </p>
+              <div class="guide-shots">
+                <span class="lang-zh" lang="zh-CN"><img class="guide-img" src="../img/guides/deepseek-harness/step-01.png" alt="第一步：进入插件市场" loading="lazy"></span><span class="lang-en" lang="en"><img class="guide-img" src="../img/guides/deepseek-harness/step-01-en.png" alt="Step 1: open the plugin marketplace" loading="lazy"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <span class="guide-step__num">02</span>
+            <div>
+              <h2 class="guide-step__title"><span class="lang-zh" lang="zh-CN">点击「添加插件」</span><span class="lang-en" lang="en">Click “Add plugin”</span></h2>
+              <p>
+                <span class="lang-zh" lang="zh-CN">在插件市场点击「添加插件」。</span>
+                <span class="lang-en" lang="en">In the plugin marketplace, click “Add plugin”.</span>
+              </p>
+              <div class="guide-shots">
+                <span class="lang-zh" lang="zh-CN"><img class="guide-img" src="../img/guides/deepseek-harness/step-02.png" alt="第二步：点击「添加插件」" loading="lazy"></span><span class="lang-en" lang="en"><img class="guide-img" src="../img/guides/deepseek-harness/step-02-en.png" alt="Step 2: click “Add plugin”" loading="lazy"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <span class="guide-step__num">03</span>
+            <div>
+              <h2 class="guide-step__title"><span class="lang-zh" lang="zh-CN">搜索插件</span><span class="lang-en" lang="en">Search for the plugin</span></h2>
+              <p>
+                <span class="lang-zh" lang="zh-CN">选择「安装源：npm 官方源」，在搜索栏中输入 <code>dsh-plugin-diting</code>。</span>
+                <span class="lang-en" lang="en">Choose “Registry Official npm registry” and enter <code>dsh-plugin-diting</code> in the search box.</span>
+              </p>
+              <div class="guide-shots">
+                <span class="lang-zh" lang="zh-CN"><img class="guide-img" src="../img/guides/deepseek-harness/step-03.png" alt="第三步：npm 官方源搜索 dsh-plugin-diting" loading="lazy"></span><span class="lang-en" lang="en"><img class="guide-img" src="../img/guides/deepseek-harness/step-03-en.png" alt="Step 3: search dsh-plugin-diting on the official npm registry" loading="lazy"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <span class="guide-step__num">04</span>
+            <div>
+              <h2 class="guide-step__title"><span class="lang-zh" lang="zh-CN">点击「安装」</span><span class="lang-en" lang="en">Click “Install”</span></h2>
+              <p>
+                <span class="lang-zh" lang="zh-CN">找到插件后点击「安装」。</span>
+                <span class="lang-en" lang="en">Once the plugin shows up, click “Install”.</span>
+              </p>
+              <div class="guide-shots">
+                <span class="lang-zh" lang="zh-CN"><img class="guide-img" src="../img/guides/deepseek-harness/step-04.png" alt="第四步：点击「安装」" loading="lazy"></span><span class="lang-en" lang="en"><img class="guide-img" src="../img/guides/deepseek-harness/step-04-en.png" alt="Step 4: click “Install”" loading="lazy"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <span class="guide-step__num">05</span>
+            <div>
+              <h2 class="guide-step__title"><span class="lang-zh" lang="zh-CN">启用插件</span><span class="lang-en" lang="en">Enable the plugin</span></h2>
+              <p>
+                <span class="lang-zh" lang="zh-CN">安装完毕后点击「立即启用」；也可以之后在插件界面点击启用。</span>
+                <span class="lang-en" lang="en">After the install finishes, click “Enable now”; you can also enable it later from the plugin view.</span>
+              </p>
+              <div class="guide-shots">
+                <span class="lang-zh" lang="zh-CN"><img class="guide-img" src="../img/guides/deepseek-harness/step-05.png" alt="第五步：启用插件（1）" loading="lazy">
+                <img class="guide-img" src="../img/guides/deepseek-harness/step-05-2.png" alt="第五步：启用插件（2）" loading="lazy"></span><span class="lang-en" lang="en"><img class="guide-img" src="../img/guides/deepseek-harness/step-05-en.png" alt="Step 5: enable the plugin (1)" loading="lazy">
+                <img class="guide-img" src="../img/guides/deepseek-harness/step-05-2-en.png" alt="Step 5: enable the plugin (2)" loading="lazy"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <span class="guide-step__num">06</span>
+            <div>
+              <h2 class="guide-step__title"><span class="lang-zh" lang="zh-CN">已知问题：初次提醒一次</span><span class="lang-en" lang="en">Known issue: a one-time prompt</span></h2>
+              <p>
+                <span class="lang-zh" lang="zh-CN">当前 diting 插件配置存在小问题：安装后不会显示在插件列表中，需要初次安装后显式地用提示词提醒一次（示例见截图）。提醒后模型即可正常返回分析结果。</span>
+                <span class="lang-en" lang="en">There is a known quirk: after installing, the plugin does not show up in the plugin list, so right after the first install you need to nudge it once with an explicit prompt (see the screenshot example). After that, analysis results come back normally. (This guide demonstrates the .htrace-based usage.)</span>
+              </p>
+              <div class="guide-note"><span class="lang-zh" lang="zh-CN"><strong>注意：</strong>只需初次提醒一次，后续无需再提醒——模型会主动修复这个问题，照常输入提示词即可。</span><span class="lang-en" lang="en"><strong>Note:</strong> this nudge is only needed once. Afterwards the model fixes the issue by itself and you can prompt as usual.</span></div>
+              <div class="guide-shots">
+                <span class="lang-zh" lang="zh-CN"><img class="guide-img" src="../img/guides/deepseek-harness/step-06.png" alt="第六步：提示词提醒示例（1）" loading="lazy">
+                <img class="guide-img" src="../img/guides/deepseek-harness/step-06-2.png" alt="第六步：提醒后正常返回结果（2）" loading="lazy"></span><span class="lang-en" lang="en"><img class="guide-img" src="../img/guides/deepseek-harness/step-06-en.png" alt="Step 6: nudge once with an explicit prompt" loading="lazy"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step lang-zh" lang="zh-CN">
+            <span class="guide-step__num">07</span>
+            <div>
+              <h2 class="guide-step__title"><span class="lang-zh" lang="zh-CN">开始分析</span><span class="lang-en" lang="en">Start analyzing</span></h2>
+              <p>
+                <span class="lang-zh" lang="zh-CN">DeepSeek Harness 支持用 USB 把手机连接在电脑上直接抓取 Trace 的问答方式；也可以提供 <code>.htrace</code> 文件并说明问题。</span>
+                <span class="lang-en" lang="en">DeepSeek Harness supports capturing traces directly from a USB-connected phone as part of the Q&amp;A flow; you can also provide a <code>.htrace</code> file and describe the problem.</span>
+              </p>
+              <div class="guide-shots">
+                <img class="guide-img" src="../img/guides/deepseek-harness/step-07.png" alt="第七步：USB 直连抓取 Trace（1）" loading="lazy">
+                <img class="guide-img" src="../img/guides/deepseek-harness/step-07-2.png" alt="第七步：USB 直连抓取 Trace（2）" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="guide-back">
+          <a class="link-arrow" href="../../install.html"><span><span class="lang-zh" lang="zh-CN">返回安装指南</span><span class="lang-en" lang="en">Back to the install guide</span></span><span>→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-meta">
+        <span>© 2026 DitingAgent</span>
+        <span class="footer-meta__note">HarmonyOS App Performance Analysis</span>
+        <div class="footer-meta__links">
+          <a href="../../install.html"><span class="lang-zh" lang="zh-CN">安装指南</span><span class="lang-en" lang="en">Install guide</span></a>
+          <a href="https://github.com/dt-hapo/dt-hapo.github.io" target="_blank" rel="noopener noreferrer">Source ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js?v=20261111-1" defer></script>
+  <script src="../js/guides.js?v=20261208-1" defer></script>
+</body>
+</html>

@@ -3,9 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install and host setup — Diting</title>
+  <title>安装指南 — Diting鸿蒙性能分析（端到端 HarmonyOS 应用性能分析）</title>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
-  <meta name="description" content="Install DitingAgent with npx: Node.js 18+, Python 3.12+, host registration, health checks, and 21 optional HarmonyOS device and build tools.">
+  <meta name="description" content="安装与接入 Diting（Diting鸿蒙性能分析）——端到端 HarmonyOS 应用性能分析 MCP 工具。npx 一键安装、注册宿主 Agent、各平台技能市场接入、健康检查与设备构建配置；支持 .htrace Trace 分析、卡顿掉帧、冷启动、内存取证，输出带证据的 HTML 报告。">
+  <link rel="canonical" href="https://diting.work/install.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="安装指南 — Diting鸿蒙性能分析">
+  <meta property="og:description" content="端到端 HarmonyOS 应用性能分析 MCP 工具：npx 安装、宿主接入、各平台技能市场、Trace 取证，输出带证据的 HTML 报告。">
+  <meta property="og:url" content="https://diting.work/install.html">
+  <meta property="og:image" content="https://diting.work/assets/img/diting-chinese-poster.webp">
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -28,7 +34,7 @@
   <link rel="stylesheet" href="assets/css/clean.css?v=20261125-8">
   <link rel="stylesheet" href="assets/css/polish.css?v=20261125-8">
 </head>
-<body data-page="install" data-title-zh="安装与宿主接入 — Diting" data-title-en="Install and host setup — Diting">
+<body data-page="install" data-title-zh="安装指南 — Diting鸿蒙性能分析" data-title-en="Install and host setup — Diting">
   <a class="skip-link" href="#main"><span class="lang-zh" lang="zh-CN">跳到主要内容</span><span class="lang-en" lang="en">Skip to content</span></a>
 
   <div class="utility-bar">
@@ -93,16 +99,40 @@
         <div class="scenario-layout">
           <aside class="scenario-rail" aria-label="Install steps">
             <ol>
-              <li><a href="#requirements"><span>01</span><span><span class="lang-zh" lang="zh-CN">前置条件</span><span class="lang-en" lang="en">Requirements</span></span></a></li>
-              <li><a href="#install"><span>02</span><span><span class="lang-zh" lang="zh-CN">安装依赖</span><span class="lang-en" lang="en">Install</span></span></a></li>
-              <li><a href="#host"><span>03</span><span><span class="lang-zh" lang="zh-CN">注册宿主</span><span class="lang-en" lang="en">Host setup</span></span></a></li>
-              <li><a href="#verify"><span>04</span><span><span class="lang-zh" lang="zh-CN">健康检查</span><span class="lang-en" lang="en">Verify</span></span></a></li>
-              <li><a href="#server"><span>05</span><span><span class="lang-zh" lang="zh-CN">调试（可选）</span><span class="lang-en" lang="en">Debug (optional)</span></span></a></li>
-              <li><a href="#device"><span>06</span><span><span class="lang-zh" lang="zh-CN">设备与构建</span><span class="lang-en" lang="en">Device &amp; build</span></span></a></li>
+              <li><a href="#intro"><span>01</span><span><span class="lang-zh" lang="zh-CN">说明</span><span class="lang-en" lang="en">Overview</span></span></a></li>
+              <li><a href="#requirements"><span>02</span><span><span class="lang-zh" lang="zh-CN">前置条件</span><span class="lang-en" lang="en">Requirements</span></span></a></li>
+              <li><a href="#install"><span>03</span><span><span class="lang-zh" lang="zh-CN">安装依赖</span><span class="lang-en" lang="en">Install</span></span></a></li>
+              <li><a href="#host"><span>04</span><span><span class="lang-zh" lang="zh-CN">注册宿主</span><span class="lang-en" lang="en">Host setup</span></span></a></li>
+              <li><a href="#verify"><span>05</span><span><span class="lang-zh" lang="zh-CN">健康检查</span><span class="lang-en" lang="en">Verify</span></span></a></li>
+              <li><a href="#server"><span>06</span><span><span class="lang-zh" lang="zh-CN">调试（可选）</span><span class="lang-en" lang="en">Debug (optional)</span></span></a></li>
+              <li><a href="#device"><span>07</span><span><span class="lang-zh" lang="zh-CN">设备与构建</span><span class="lang-en" lang="en">Device &amp; build</span></span></a></li>
             </ol>
           </aside>
 
           <div class="install-content">
+            <section class="install-section" id="intro" aria-labelledby="intro-title">
+              <h2 id="intro-title"><span class="lang-zh" lang="zh-CN">说明</span><span class="lang-en" lang="en">Overview</span></h2>
+              <p>
+                <span class="lang-zh" lang="zh-CN">Diting 是端到端的鸿蒙（HarmonyOS）应用性能分析 MCP Server：宿主 Agent 负责判断和决策，Diting 负责 Trace 转换、有界取证、确定性校验，输出带证据的 HTML 报告。</span>
+                <span class="lang-en" lang="en">Diting is an end-to-end HarmonyOS app performance analysis MCP server: the host agent judges and decides, while Diting handles trace conversion, bounded forensics, deterministic validation, and an evidence-backed HTML report.</span>
+              </p>
+              <div class="requirements">
+                <div class="requirement">
+                  <strong><span class="lang-zh" lang="zh-CN">分析已有 Trace</span><span class="lang-en" lang="en">Existing trace</span></strong>
+                  <p><span class="lang-zh" lang="zh-CN">已有 <code>.htrace</code> 文件，需要分析卡顿、掉帧、启动慢、响应慢、内存等性能问题。</span><span class="lang-en" lang="en">You have a <code>.htrace</code> file and need to analyze jank, dropped frames, slow startup, slow response, or memory issues.</span></p>
+                </div>
+                <div class="requirement">
+                  <strong><span class="lang-zh" lang="zh-CN">完整闭环</span><span class="lang-en" lang="en">Full closed loop</span></strong>
+                  <p><span class="lang-zh" lang="zh-CN">走「改代码 → 构建 → 签名 → 安装 → 抓 Trace → 分析」的完整闭环（需连接设备）。</span><span class="lang-en" lang="en">Run the full loop from code change through build, sign, install, and trace capture to analysis (requires a device).</span></p>
+                </div>
+                <div class="requirement">
+                  <strong><span class="lang-zh" lang="zh-CN">性能问题排查</span><span class="lang-en" lang="en">Troubleshooting</span></strong>
+                  <p><span class="lang-zh" lang="zh-CN">开发鸿蒙应用时遇到性能、流畅度、启动或内存问题。</span><span class="lang-en" lang="en">You hit performance, fluency, startup, or memory issues while developing a HarmonyOS app.</span></p>
+                </div>
+              </div>
+              <p class="device-note"><span class="lang-zh" lang="zh-CN">每次分析生成一份自包含的 <code>report.html</code>（离线可打开），并保留 <code>findings.json</code>（结论）、<code>evidence.json</code>（证据）、<code>unknowns.json</code>（缺口）、<code>validation.json</code>（校验）和 <code>run.json</code>（运行元数据），方便复查与归档。</span><span class="lang-en" lang="en">Each analysis produces a self-contained <code>report.html</code> that opens offline, plus <code>findings.json</code> (conclusions), <code>evidence.json</code> (evidence), <code>unknowns.json</code> (gaps), <code>validation.json</code> (checks), and <code>run.json</code> (run metadata) for review and archiving.</span></p>
+            </section>
+
             <section class="install-section" id="requirements" aria-labelledby="requirements-title">
               <h2 id="requirements-title"><span class="lang-zh" lang="zh-CN">前置条件</span><span class="lang-en" lang="en">Requirements</span></h2>
               <div class="requirements">
@@ -243,6 +273,32 @@ npx diting-agents@latest mcp \
               <div class="tool-table__row"><code>uninstall_app</code><span><span class="lang-zh" lang="zh-CN">通过 hdc 卸载，可保留数据</span><span class="lang-en" lang="en">Uninstall over hdc, optionally keeping data</span></span></div>
               </div>
               <p class="device-note"><span class="lang-zh" lang="zh-CN"><code>build_app</code>/<code>package_app</code> 需要 hvigorw 与 Java；<code>sign_app</code> 需要 keystore、证书和 profile；<code>install_environment</code> 的 URL 安装必须提供 SHA-256。设备动作会修改设备状态。详细约束见 <a href="tools.html#device">工具页</a> 和 <a href="tools.html#mcp-boundaries">权限边界</a>。</span><span class="lang-en" lang="en"><code>build_app</code>/<code>package_app</code> need hvigorw and Java; <code>sign_app</code> needs a keystore, certificate, and profile; <code>install_environment</code> URL installs require a SHA-256. Device actions change device state. See the <a href="tools.html#device">tools page</a> and <a href="tools.html#mcp-boundaries">integration boundaries</a> for details.</span></p>
+            </section>
+
+            <section class="install-section" id="platforms" aria-labelledby="platforms-title">
+              <h2 id="platforms-title"><span class="lang-zh" lang="zh-CN">在其他平台使用（可选）</span><span class="lang-en" lang="en">Other platforms (optional)</span></h2>
+              <p>
+                <span class="lang-zh" lang="zh-CN">除了上面的命令行流程，Diting 也已上架各平台的官方技能 / 插件市场。在对应平台安装「Diting鸿蒙性能分析」skill（DeepSeek Harness 为 npm 插件）后，由 skill 引导完成接入，并编排标准的分析流程；各平台的入口和方法不同，点击对应指南查看图文步骤。</span>
+                <span class="lang-en" lang="en">Besides the command-line flow above, Diting is also listed on official skill and plugin marketplaces. Install the “Diting鸿蒙性能分析” skill (an npm plugin on DeepSeek Harness) inside your platform, and it guides the setup and orchestrates the standard analysis workflow. Each marketplace has its own entry — open the matching guide for step-by-step instructions.</span>
+              </p>
+              <div class="requirements">
+                <div class="requirement">
+                  <strong>千问办公</strong>
+                  <p><span class="lang-zh" lang="zh-CN">客户端技能市场安装（技能·扩展 → 技能 → 搜索）。<a href="assets/guides/qianwen-office.html">查看图文指南 →</a></span><span class="lang-en" lang="en">Install from the in-client skill marketplace (Skills · Extensions → Skills → search). <a href="assets/guides/qianwen-office.html">Step-by-step guide →</a></span></p>
+                </div>
+                <div class="requirement">
+                  <strong>Qoder</strong>
+                  <p><span class="lang-zh" lang="zh-CN">官方技能广场 <a href="https://qoder.com/zh/marketplace" target="_blank" rel="noopener noreferrer">qoder.com/zh/marketplace ↗</a> 搜索后跳客户端安装。<a href="assets/guides/qoder.html">查看图文指南 →</a></span><span class="lang-en" lang="en">Search the official <a href="https://qoder.com/zh/marketplace" target="_blank" rel="noopener noreferrer">Qoder marketplace ↗</a>, then install in the client. <a href="assets/guides/qoder.html">Step-by-step guide →</a></span></p>
+                </div>
+                <div class="requirement">
+                  <strong>WorkBuddy</strong>
+                  <p><span class="lang-zh" lang="zh-CN">客户端技能市场安装（专家·技能·连接器 → 技能 → 搜索）。<a href="assets/guides/workbuddy.html">查看图文指南 →</a></span><span class="lang-en" lang="en">Install from the in-client skill marketplace (Experts · Skills · Connectors → Skills → search). <a href="assets/guides/workbuddy.html">Step-by-step guide →</a></span></p>
+                </div>
+                <div class="requirement">
+                  <strong>DeepSeek Harness</strong>
+                  <p><span class="lang-zh" lang="zh-CN">插件市场安装 npm 插件 <a href="https://www.npmjs.com/package/dsh-plugin-diting" target="_blank" rel="noopener noreferrer">dsh-plugin-diting ↗</a>。<a href="assets/guides/deepseek-harness.html">查看图文指南 →</a></span><span class="lang-en" lang="en">Install the npm plugin <a href="https://www.npmjs.com/package/dsh-plugin-diting" target="_blank" rel="noopener noreferrer">dsh-plugin-diting ↗</a> from the plugin marketplace. <a href="assets/guides/deepseek-harness.html">Step-by-step guide →</a></span></p>
+                </div>
+              </div>
             </section>
 
             <div class="install-finish">
