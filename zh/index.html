@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DitingAgent（谛听/Diting）— 鸿蒙性能分析与 Trace 取证</title>
+  <title>鸿蒙性能分析 — DitingAgent（谛听/Diting）Trace 取证</title>
   <link rel="icon" href="../assets/img/favicon.png" type="image/png">
-  <meta name="description" content="DitingAgent（谛听/Diting）是面向鸿蒙应用的性能分析与 Trace 取证工具，覆盖冷启动、响应与完成时延、帧卡顿、GC/IPC、堆内存与 native 内存分析，输出可追溯报告。默认 49 个工具，开启设备后 71 个。">
+  <meta name="description" content="鸿蒙性能分析工具 DitingAgent（谛听/Diting）覆盖鸿蒙卡顿、冷启动、响应/完成时延、GC/IPC、堆内存与 native 内存分析，输出可追溯 Trace 报告。默认 49 个工具，开启设备后 71 个。">
   <link rel="canonical" href="https://diting.work/zh/">
   <link rel="alternate" hreflang="en" href="https://diting.work/">
   <link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/">
   <link rel="alternate" hreflang="x-default" href="https://diting.work/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Diting">
-  <meta property="og:title" content="DitingAgent（谛听/Diting）— 鸿蒙性能分析与 Trace 取证">
-  <meta property="og:description" content="DitingAgent（谛听/Diting）是面向鸿蒙应用的性能分析与 Trace 取证工具，覆盖冷启动、响应与完成时延、帧卡顿、GC/IPC、堆内存与 native 内存分析，输出可追溯报告。默认 49 个工具，开启设备后 71 个。">
+  <meta property="og:title" content="鸿蒙性能分析 — DitingAgent（谛听/Diting）Trace 取证">
+  <meta property="og:description" content="鸿蒙性能分析工具 DitingAgent（谛听/Diting）覆盖鸿蒙卡顿、冷启动、响应/完成时延、GC/IPC、堆内存与 native 内存分析，输出可追溯 Trace 报告。默认 49 个工具，开启设备后 71 个。">
   <meta property="og:url" content="https://diting.work/zh/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
@@ -23,10 +23,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DitingAgent（谛听/Diting）— 鸿蒙性能分析与 Trace 取证">
-  <meta name="twitter:description" content="DitingAgent（谛听/Diting）是面向鸿蒙应用的性能分析与 Trace 取证工具，覆盖冷启动、响应与完成时延、帧卡顿、GC/IPC、堆内存与 native 内存分析，输出可追溯报告。默认 49 个工具，开启设备后 71 个。">
+  <meta name="twitter:title" content="鸿蒙性能分析 — DitingAgent（谛听/Diting）Trace 取证">
+  <meta name="twitter:description" content="鸿蒙性能分析工具 DitingAgent（谛听/Diting）覆盖鸿蒙卡顿、冷启动、响应/完成时延、GC/IPC、堆内存与 native 内存分析，输出可追溯 Trace 报告。默认 49 个工具，开启设备后 71 个。">
   <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
-  <meta name="keywords" content="鸿蒙性能, 鸿蒙性能分析, 鸿蒙卡顿分析, 鸿蒙 Trace, 鸿蒙内存分析, Diting, DitingAgent, 谛听, HarmonyOS 性能, HarmonyOS performance analysis">
+  <meta name="keywords" content="鸿蒙性能, 鸿蒙性能分析, 鸿蒙性能优化, 鸿蒙卡顿分析, 鸿蒙冷启动分析, 鸿蒙内存分析, 鸿蒙 Trace, Diting, DitingAgent, 谛听, HarmonyOS 性能, HarmonyOS performance analysis">
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="../assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -87,7 +87,7 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "HarmonyOS",
       "url": "https://diting.work/",
-      "description": "DitingAgent 是面向鸿蒙应用的性能分析 MCP server，负责 Trace 转换、有界取证、确定性校验和可追溯 HTML 报告。",
+      "description": "DitingAgent 是鸿蒙性能分析 MCP server，负责 Trace 转换、有界取证、确定性校验和可追溯 HTML 报告。",
       "featureList": [
         "冷启动分析",
         "响应与完成时延",
@@ -153,6 +153,30 @@
             "@type": "Answer",
             "text": "运行 npx diting-agents@latest setup 注册宿主 Agent，再按安装页完成 doctor 和设备配置。设备、构建与抓取工具需要 --enable-device；已有 HTrace 无需设备即可分析。"
           }
+        },
+        {
+          "@type": "Question",
+          "name": "DitingAgent 如何分析鸿蒙卡顿？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先确定交互或时间边界，按刷新率推导帧预算，定位慢帧和掉帧，再关联应用与渲染线程、GC/IPC、调度、Perf 样本和关键路径；缺少的证据会标记为不可用，而不是猜测。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持鸿蒙冷启动与内存分析吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "冷启动从进程发现测量到应用定义的启动完成边界，区分进程复用与真正冷启；内存分析覆盖 Ark 堆快照、支配树保留大小、native 分配/释放栈、进程 PSS 和堆快照对比。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "鸿蒙性能优化前，为什么先做 Trace 分析？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "卡顿可能来自应用逻辑、渲染、GC、Binder/IPC、CPU 争用或内存。基于 Trace 的分析固定问题边界，输出证据和未知项，让鸿蒙性能优化针对关键路径，而不是猜测。"
+          }
         }
       ]
     }
@@ -160,7 +184,7 @@
 }
   </script>
 </head>
-<body data-page="index" data-title-zh="DitingAgent（谛听/Diting）— 鸿蒙性能分析与 Trace 取证" data-title-en="DitingAgent (Diting) — HarmonyOS Performance Analysis &amp; Trace Inspection">
+<body data-page="index" data-title-zh="鸿蒙性能分析 — DitingAgent（谛听/Diting）Trace 取证" data-title-en="HarmonyOS Performance Analysis — DitingAgent (Diting)">
   <a class="skip-link" href="#main"><span class="lang-zh" lang="zh-CN">跳到主要内容</span><span class="lang-en" lang="en">Skip to content</span></a>
 
   <div class="utility-bar">
@@ -209,12 +233,12 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <h1 class="hero-title" id="hero-title">
-              <span class="lang-zh" lang="zh-CN">端到端鸿蒙<br>应用性能分析</span>
+              <span class="lang-zh" lang="zh-CN">鸿蒙性能分析<br>从代码到可追溯报告</span>
               <span class="lang-en" lang="en">End-to-end<br>HarmonyOS app<br>performance analysis</span>
             </h1>
             <p class="hero-lede">
-              <span class="lang-zh" lang="zh-CN">宿主 Agent + Diting 现在可以完成「改代码 → 构建 → 签名 → 安装 → 启动 → 抓 Trace → 分析」的完整闭环：Agent 负责判断和决策，Diting 在设备上执行并输出带证据的报告。</span>
-              <span class="lang-en" lang="en">Host agent + Diting now completes the full loop — edit code → build → sign → install → launch → capture a trace → analyze. The agent decides; Diting executes on-device and returns an evidence-backed report.</span>
+              <span class="lang-zh" lang="zh-CN">DitingAgent 把鸿蒙性能分析接成完整闭环：宿主 Agent 负责判断和决策，Diting 在设备上执行「改代码 → 构建 → 签名 → 安装 → 启动 → 抓 Trace → 分析」，并输出带证据的报告。</span>
+              <span class="lang-en" lang="en">DitingAgent turns HarmonyOS performance analysis into a full loop: edit code → build → sign → install → launch → capture a trace → analyze. The host agent decides; Diting executes on-device and returns an evidence-backed report.</span>
             </p>
             <div class="actions">
               <a class="btn btn--primary" href="install.html">
@@ -511,6 +535,18 @@ begin_analysis(
           <details>
             <summary><span class="lang-zh" lang="zh-CN">如何安装并抓一份 Trace？</span><span class="lang-en" lang="en">How do I install and capture a trace?</span></summary>
             <p><span class="lang-zh" lang="zh-CN">运行 <code>npx diting-agents@latest setup</code> 注册宿主 Agent，再按安装页完成 doctor 和设备配置。设备、构建与抓取工具需要 <code>--enable-device</code>；已有 HTrace 无需设备即可分析。</span><span class="lang-en" lang="en">Run <code>npx diting-agents@latest setup</code> to register a host agent, then follow the install page for doctor and device setup. Device, build, and capture tools require <code>--enable-device</code>; an existing HTrace can be analyzed without device access.</span></p>
+          </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">DitingAgent 如何分析鸿蒙卡顿？</span><span class="lang-en" lang="en">How does DitingAgent analyze HarmonyOS jank?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">先确定交互或时间边界，按刷新率推导帧预算，定位慢帧和掉帧，再关联应用与渲染线程、GC/IPC、调度、Perf 样本和关键路径；缺少的证据会标记为不可用，而不是猜测。</span><span class="lang-en" lang="en">It bounds the interaction or time interval, derives the frame budget from the refresh rate, isolates slow and dropped frames, then correlates app and rendering work, GC/IPC, scheduling, Perf samples, and the critical path. Unavailable evidence is reported as unavailable rather than guessed.</span></p>
+          </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">支持鸿蒙冷启动与内存分析吗？</span><span class="lang-en" lang="en">Does DitingAgent support cold-start and memory analysis?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">冷启动从进程发现测量到应用定义的启动完成边界，区分进程复用与真正冷启；内存分析覆盖 Ark 堆快照、支配树保留大小、native 分配/释放栈、进程 PSS 和堆快照对比。</span><span class="lang-en" lang="en">Yes. Cold start is measured from process discovery to the application-defined startup completion, separating process reuse from a fresh launch. Memory analysis covers Ark heap snapshots, dominator retained sizes, native alloc/free stacks, process PSS, and heap snapshot comparisons.</span></p>
+          </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">鸿蒙性能优化前，为什么先做 Trace 分析？</span><span class="lang-en" lang="en">Why analyze a trace before HarmonyOS performance optimization?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">卡顿可能来自应用逻辑、渲染、GC、Binder/IPC、CPU 争用或内存。基于 Trace 的分析固定问题边界，输出证据和未知项，让鸿蒙性能优化针对关键路径，而不是猜测。</span><span class="lang-en" lang="en">Perceived lag can come from app logic, rendering, GC, Binder/IPC, CPU contention, or memory. A trace-backed analysis fixes the boundary and returns evidence plus unknowns, so optimization targets the critical path instead of a guess.</span></p>
           </details>
         </div>
       </div>
