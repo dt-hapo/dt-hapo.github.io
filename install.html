@@ -5,7 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install and host setup — Diting</title>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
-  <meta name="description" content="Install DitingAgent with npx: Node.js 18+, Python 3.12+, host registration, health checks, and 21 optional HarmonyOS device and build tools.">
+  <meta name="description" content="Install DitingAgent with npx: Node.js 18+, Python 3.12+, host registration, health checks, and 22 optional HarmonyOS device and build tools.">
+  <link rel="canonical" href="https://diting.work/install.html">
+  <link rel="alternate" hreflang="en" href="https://diting.work/install.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://diting.work/install.html?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://diting.work/install.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Diting">
+  <meta property="og:title" content="Install and host setup — Diting">
+  <meta property="og:description" content="Install DitingAgent with npx: Node.js 18+, Python 3.12+, host registration, health checks, and 22 optional HarmonyOS device and build tools.">
+  <meta property="og:url" content="https://diting.work/install.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://diting.work/assets/img/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install and host setup — Diting">
+  <meta name="twitter:description" content="Install DitingAgent with npx: Node.js 18+, Python 3.12+, host registration, health checks, and 22 optional HarmonyOS device and build tools.">
+  <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -44,7 +64,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Diting — Home">
-        <img class="brand-logo" src="assets/img/logo-mark.png" alt="" width="36" height="36">
+        <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="36" height="36">
         <span class="brand-text">Diting</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
@@ -198,7 +218,7 @@ npx diting-agents@latest doctor --hdc /path/to/hdc</code></pre>
             <section class="install-section" id="device" aria-labelledby="device-title">
               <h2 id="device-title"><span class="lang-zh" lang="zh-CN">设备与构建工具</span><span class="lang-en" lang="en">Device and build tools</span></h2>
               <p>
-                <span class="lang-zh" lang="zh-CN">设备与构建工具默认关闭，需要 <code>--enable-device</code>；共 21 个工具。先检查或安装 <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-commandline-get" target="_blank" rel="noopener noreferrer">Command Line Tools ↗</a>，再注册带 hdc 的设备配置。开启后 Agent 可以构建、签名、安装并启动应用，再抓 Trace；<code>act</code> 和 <code>install_app</code> 会真实修改设备。</span>
+                <span class="lang-zh" lang="zh-CN">设备与构建工具默认关闭，需要 <code>--enable-device</code>；共 22 个工具。先检查或安装 <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-commandline-get" target="_blank" rel="noopener noreferrer">Command Line Tools ↗</a>，再注册带 hdc 的设备配置。开启后 Agent 可以构建、签名、安装并启动应用，再抓 Trace；<code>act</code> 和 <code>install_app</code> 会真实修改设备。</span>
                 <span class="lang-en" lang="en">Device and build tools are off by default and require <code>--enable-device</code>. Check or install <a href="https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-commandline-get" target="_blank" rel="noopener noreferrer">Command Line Tools ↗</a>, then register a device-enabled config. Once enabled, the agent can build, sign, install, and launch the app before capturing a trace; <code>act</code> and <code>install_app</code> really change the device.</span>
               </p>
               <div class="code-box">
@@ -226,6 +246,7 @@ npx diting-agents@latest mcp \
                 <div class="tool-table__row"><code>act</code><span><span class="lang-zh" lang="zh-CN">执行 tap / swipe / key / text / wait</span><span class="lang-en" lang="en">Run tap / swipe / key / text / wait</span></span></div>
                 <div class="tool-table__row"><code>capture_trace</code><span><span class="lang-zh" lang="zh-CN">用 hiprofiler 抓 Trace，可在抓取期间执行 UI 步骤</span><span class="lang-en" lang="en">Capture with hiprofiler; UI steps can run during capture</span></span></div>
                 <div class="tool-table__row"><code>capture_heap_snapshot</code><span><span class="lang-zh" lang="zh-CN">抓取 Ark heap snapshot 并拉回</span><span class="lang-en" lang="en">Capture and pull an Ark heap snapshot</span></span></div>
+                <div class="tool-table__row"><code>generate_testcase</code><span><span class="lang-zh" lang="zh-CN">从当前 UI 树生成 testcase 候选</span><span class="lang-en" lang="en">Generate candidate testcases from the current UI tree</span></span></div>
                 <div class="tool-table__row"><code>run_testcase</code><span><span class="lang-zh" lang="zh-CN">按轮次运行 testcase 并抓取 Trace，用于 native-memory 回归</span><span class="lang-en" lang="en">Run testcase rounds and capture traces for native-memory regressions</span></span></div>
                 <div class="tool-table__row"><code>pull_artifact</code><span><span class="lang-zh" lang="zh-CN">从 /data/local/tmp/ 拉取文件</span><span class="lang-en" lang="en">Pull files from /data/local/tmp/</span></span></div>
                 <div class="tool-table__row"><code>inspect_environment</code><span><span class="lang-zh" lang="zh-CN">只读检查 hdc、Command Line Tools 和工具链</span><span class="lang-en" lang="en">Read-only check of hdc, Command Line Tools, and the toolchain</span></span></div>
@@ -260,10 +281,10 @@ npx diting-agents@latest mcp \
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-brand__logos">
-            <img class="footer-squad-logo" src="assets/img/harmony-squad-logo-light.png" alt="鸿蒙突击队" width="720" height="360" loading="lazy">
+            <img class="footer-squad-logo" src="assets/img/harmony-squad-logo-light.png?v=20261215" alt="鸿蒙突击队" width="320" height="160" loading="lazy">
             <span class="footer-brand__sep" aria-hidden="true"></span>
             <a class="brand" href="index.html" aria-label="Diting — Home">
-              <img class="brand-logo" src="assets/img/logo-mark.png" alt="" width="34" height="34">
+              <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="34" height="34">
               <span class="brand-text">Diting</span>
             </a>
           </div>

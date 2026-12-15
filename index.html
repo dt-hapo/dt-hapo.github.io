@@ -6,6 +6,26 @@
   <title>Diting — End-to-end HarmonyOS app performance analysis</title>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <meta name="description" content="DitingAgent closes the loop from code change and build through sign, install, launch, trace capture, and evidence-backed HarmonyOS performance analysis, driven by the host agent.">
+  <link rel="canonical" href="https://diting.work/">
+  <link rel="alternate" hreflang="en" href="https://diting.work/">
+  <link rel="alternate" hreflang="zh-CN" href="https://diting.work/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://diting.work/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Diting">
+  <meta property="og:title" content="Diting — End-to-end HarmonyOS app performance analysis">
+  <meta property="og:description" content="DitingAgent closes the loop from code change and build through sign, install, launch, trace capture, and evidence-backed HarmonyOS performance analysis, driven by the host agent.">
+  <meta property="og:url" content="https://diting.work/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://diting.work/assets/img/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diting — End-to-end HarmonyOS app performance analysis">
+  <meta name="twitter:description" content="DitingAgent closes the loop from code change and build through sign, install, launch, trace capture, and evidence-backed HarmonyOS performance analysis, driven by the host agent.">
+  <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -43,7 +63,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Diting — Home">
-        <img class="brand-logo" src="assets/img/logo-mark.png" alt="" width="36" height="36">
+        <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="36" height="36">
         <span class="brand-text">Diting</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
@@ -263,28 +283,28 @@ begin_analysis(
         <div class="section-head section-head--wide">
           <h2 class="section-title" id="tools-title"><span class="lang-zh" lang="zh-CN">工具能力</span><span class="lang-en" lang="en">Tool capabilities</span></h2>
           <p class="section-intro">
-            <span class="lang-zh" lang="zh-CN">默认 44 个工具，开启设备与构建工具后 65 个。这里按主要任务分组。</span>
-            <span class="lang-en" lang="en">44 tools by default, 65 with device and build tools enabled. They are grouped by task.</span>
+            <span class="lang-zh" lang="zh-CN">默认 49 个工具，开启设备与构建工具后 71 个。这里按主要任务分组。</span>
+            <span class="lang-en" lang="en">49 tools by default, 71 with device and build tools enabled. They are grouped by task.</span>
           </p>
         </div>
 
         <div class="tool-cap-list">
           <a class="tool-cap-row" href="tools.html#trace">
-            <span class="tool-cap-row__count">16</span>
+            <span class="tool-cap-row__count">19</span>
             <div class="tool-cap-row__body">
               <h3><span class="lang-zh" lang="zh-CN">Trace 取证</span><span class="lang-en" lang="en">Trace inspection</span></h3>
-              <p><span class="lang-zh" lang="zh-CN">概览、进程/线程、CPU/内存/IO、受限 SQL、四类场景、单帧下钻、线程执行和 Perf Profile。</span><span class="lang-en" lang="en">Overview, processes and threads, CPU/memory/IO, restricted SQL, four scenarios, frame drill-down, thread execution, and Perf profiles.</span></p>
+              <p><span class="lang-zh" lang="zh-CN">概览、进程/线程、CPU/内存/IO、受限 SQL、四类场景、单帧下钻、线程执行、Perf Profile，以及 GC、Binder/IPC 与关键路径联合取证。</span><span class="lang-en" lang="en">Overview, processes and threads, CPU/memory/IO, restricted SQL, four scenarios, frame drill-down, thread execution, Perf profiles, plus GC, Binder/IPC, and critical-path evidence.</span></p>
               <code>get_trace_overview · query_trace_sql · inspect_*</code>
             </div>
             <span class="tool-cap-row__arrow" aria-hidden="true">→</span>
           </a>
 
           <a class="tool-cap-row" href="tools.html#project">
-            <span class="tool-cap-row__count">03</span>
+            <span class="tool-cap-row__count">04</span>
             <div class="tool-cap-row__body">
               <h3><span class="lang-zh" lang="zh-CN">项目与文件分析</span><span class="lang-en" lang="en">Project &amp; file analysis</span></h3>
-              <p><span class="lang-zh" lang="zh-CN">静态审计启动路径；批量聚类 Tag-Based 完成时延；找出仍带符号的本地 native 库。</span><span class="lang-en" lang="en">Statically audit a startup path, cluster batch Tag-Based completion latency, and find local native libraries that still carry symbols.</span></p>
-              <code>audit_startup_code · cluster_tag_latency · find_unstripped_libraries</code>
+              <p><span class="lang-zh" lang="zh-CN">静态审计启动路径；批量聚类 Tag-Based 完成时延；将 ArkTS/native 符号归属到源码 file:line；找出仍带符号的本地 native 库。</span><span class="lang-en" lang="en">Statically audit a startup path, cluster batch Tag-Based completion latency, attribute ArkTS/native symbols to source file:line, and find local native libraries that still carry symbols.</span></p>
+              <code>audit_startup_code · cluster_tag_latency · attribute_source · find_unstripped_libraries</code>
             </div>
             <span class="tool-cap-row__arrow" aria-hidden="true">→</span>
           </a>
@@ -300,10 +320,10 @@ begin_analysis(
           </a>
 
           <a class="tool-cap-row" href="tools.html#device">
-            <span class="tool-cap-row__count">21</span>
+            <span class="tool-cap-row__count">22</span>
             <div class="tool-cap-row__body">
               <h3><span class="lang-zh" lang="zh-CN">设备、构建与环境</span><span class="lang-en" lang="en">Device, build &amp; environment</span></h3>
-              <p><span class="lang-zh" lang="zh-CN">构建、打包、签名、安装与卸载应用；查看设备和屏幕、执行 UI 操作、抓取 Trace、检查进程内存与 Ark heap snapshot、运行多轮 native-memory testcase、检查应用包与 native 库、拉取文件、检查和安装运行环境。需显式开启。</span><span class="lang-en" lang="en">Build, package, sign, install, and uninstall apps; inspect devices and screens, operate the UI, capture traces, inspect process memory and Ark heap snapshots, run native-memory testcase rounds, inspect app packages and native libraries, pull files, and check or install the environment. Explicitly opt-in.</span></p>
+              <p><span class="lang-zh" lang="zh-CN">构建、打包、签名、安装与卸载应用；查看设备和屏幕、执行 UI 操作、抓取 Trace、检查进程内存与 Ark heap snapshot、运行多轮 native-memory testcase、检查应用包与 native 库、拉取文件、检查和安装运行环境。需显式开启。</span><span class="lang-en" lang="en">Build, package, sign, install, and uninstall apps; inspect devices and screens, generate and run testcases, operate the UI, capture traces, inspect process memory and Ark heap snapshots, inspect app packages and native libraries, pull files, and check or install the environment. Explicitly opt-in.</span></p>
               <code>build_app · sign_app · install_app · capture_trace</code>
             </div>
             <span class="tool-cap-row__arrow" aria-hidden="true">→</span>
@@ -320,11 +340,11 @@ begin_analysis(
           </a>
 
           <a class="tool-cap-row" href="tools.html#session">
-            <span class="tool-cap-row__count">06</span>
+            <span class="tool-cap-row__count">07</span>
             <div class="tool-cap-row__body">
               <h3><span class="lang-zh" lang="zh-CN">会话与报告</span><span class="lang-en" lang="en">Session &amp; report</span></h3>
-              <p><span class="lang-zh" lang="zh-CN">转换并复用 Trace、声明分析边界、提交确定性校验、生成自包含 HTML 报告。</span><span class="lang-en" lang="en">Convert and reuse a trace, declare the analysis boundary, submit deterministic validation, and render a self-contained HTML report.</span></p>
-              <code>open_trace · begin_analysis · submit_analysis_result · render_report</code>
+              <p><span class="lang-zh" lang="zh-CN">转换并复用 Trace、检查运行时与工具 effects、声明分析边界、提交确定性校验、生成自包含 HTML 报告。</span><span class="lang-en" lang="en">Convert and reuse a trace, inspect runtime and tool effects, declare the boundary, submit deterministic validation, and render a self-contained HTML report.</span></p>
+              <code>open_trace · inspect_runtime · begin_analysis · submit_analysis_result · render_report</code>
             </div>
             <span class="tool-cap-row__arrow" aria-hidden="true">→</span>
           </a>
@@ -349,7 +369,7 @@ begin_analysis(
           </a>
         </div>
 
-        <div class="section-foot"><a class="link-arrow" href="tools.html"><span><span class="lang-zh" lang="zh-CN">查看全部 65 个工具</span><span class="lang-en" lang="en">See all 65 tools</span></span><span aria-hidden="true">→</span></a></div>
+        <div class="section-foot"><a class="link-arrow" href="tools.html"><span><span class="lang-zh" lang="zh-CN">查看全部 71 个工具</span><span class="lang-en" lang="en">See all 71 tools</span></span><span aria-hidden="true">→</span></a></div>
       </div>
     </section>
 
@@ -372,7 +392,7 @@ begin_analysis(
             </ul>
           </div>
           <figure class="report-figure">
-            <a href="assets/img/report-preview.webp?v=20261106-1" target="_blank" rel="noopener noreferrer"><img src="assets/img/report-preview.webp?v=20261106-1" alt="DitingAgent 完成时延分析报告脱敏示例 / Anonymized example of the DitingAgent completion-latency report" width="1200" height="417"></a>
+            <a href="assets/img/report-preview.webp?v=20261106-1" target="_blank" rel="noopener noreferrer"><img src="assets/img/report-preview.webp?v=20261106-1" alt="DitingAgent 完成时延分析报告脱敏示例 / Anonymized example of the DitingAgent completion-latency report" width="1200" height="417" loading="lazy" decoding="async"></a>
             <figcaption>
               <span><span class="lang-zh" lang="zh-CN">脱敏示例：完成时延报告摘要</span><span class="lang-en" lang="en">Anonymized example: completion-latency report summary</span></span>
               <a href="assets/img/report-preview.webp?v=20261106-1" target="_blank" rel="noopener noreferrer">
@@ -442,10 +462,10 @@ begin_analysis(
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-brand__logos">
-            <img class="footer-squad-logo" src="assets/img/harmony-squad-logo-light.png" alt="鸿蒙突击队" width="720" height="360" loading="lazy">
+            <img class="footer-squad-logo" src="assets/img/harmony-squad-logo-light.png?v=20261215" alt="鸿蒙突击队" width="320" height="160" loading="lazy">
             <span class="footer-brand__sep" aria-hidden="true"></span>
             <a class="brand" href="index.html" aria-label="Diting — Home">
-              <img class="brand-logo" src="assets/img/logo-mark.png" alt="" width="34" height="34">
+              <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="34" height="34">
               <span class="brand-text">Diting</span>
             </a>
           </div>

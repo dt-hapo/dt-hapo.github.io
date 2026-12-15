@@ -5,7 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tool capabilities — Diting</title>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
-  <meta name="description" content="DitingAgent tool reference: 44 default and 65 device-enabled tools, startup audit, batch latency, heap snapshot analysis, long operations, build/sign/install, trace evidence, host setup, budgets, and permission boundaries.">
+  <meta name="description" content="DitingAgent tool reference: 49 default and 71 device-enabled tools, GC/IPC and critical-path inspection, source attribution, startup audit, batch latency, heap and native memory analysis, long operations, build/sign/install, trace evidence, host setup, budgets, and permission boundaries.">
+  <link rel="canonical" href="https://diting.work/tools.html">
+  <link rel="alternate" hreflang="en" href="https://diting.work/tools.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://diting.work/tools.html?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://diting.work/tools.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Diting">
+  <meta property="og:title" content="Tool capabilities — Diting">
+  <meta property="og:description" content="DitingAgent tool reference: 49 default and 71 device-enabled tools, GC/IPC and critical-path inspection, source attribution, startup audit, batch latency, heap and native memory analysis, long operations, build/sign/install, trace evidence, host setup, budgets, and permission boundaries.">
+  <meta property="og:url" content="https://diting.work/tools.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://diting.work/assets/img/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tool capabilities — Diting">
+  <meta name="twitter:description" content="DitingAgent tool reference: 49 default and 71 device-enabled tools, GC/IPC and critical-path inspection, source attribution, startup audit, batch latency, heap and native memory analysis, long operations, build/sign/install, trace evidence, host setup, budgets, and permission boundaries.">
+  <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -44,7 +64,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Diting — Home">
-        <img class="brand-logo" src="assets/img/logo-mark.png" alt="" width="36" height="36">
+        <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="36" height="36">
         <span class="brand-text">Diting</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
@@ -80,8 +100,8 @@
           </h1>
           <div class="page-hero__aside">
             <p>
-              <span class="lang-zh" lang="zh-CN">默认 44 个工具，开启设备与构建工具后 65 个。DitingAgent 向宿主提供这些工具。前半部分是每个工具能做什么，后半部分是宿主接入、预算与权限。</span>
-              <span class="lang-en" lang="en">44 tools by default, 65 with device and build tools enabled. DitingAgent exposes these tools to the host. The first half covers each tool; the second covers host setup, budgets, and permissions.</span>
+              <span class="lang-zh" lang="zh-CN">默认 49 个工具，开启设备与构建工具后 71 个。DitingAgent 向宿主提供这些工具。前半部分是每个工具能做什么，后半部分是宿主接入、预算与权限。</span>
+              <span class="lang-en" lang="en">49 tools by default, 71 with device and build tools enabled. DitingAgent exposes these tools to the host. The first half covers each tool; the second covers host setup, budgets, and permissions.</span>
             </p>
           </div>
         </div>
@@ -108,12 +128,13 @@
       <div class="container">
         <div class="section-head section-head--wide">
           <h2 class="section-title" id="session-title"><span class="lang-zh" lang="zh-CN">会话与报告工具</span><span class="lang-en" lang="en">Session and report tools</span></h2>
-          <p class="section-intro"><span class="lang-zh" lang="zh-CN">这 6 个工具构成一次分析的生命周期。Trace 只转换一次，后续 run 复用会话中的数据库、能力和 EvidenceStore。</span><span class="lang-en" lang="en">These six tools make up the analysis lifecycle. A trace is converted once; later runs reuse the database, capabilities, and evidence store in the session.</span></p>
+          <p class="section-intro"><span class="lang-zh" lang="zh-CN">这 7 个工具构成一次分析的生命周期。Trace 只转换一次，后续 run 复用会话中的数据库、能力和 EvidenceStore；也可以检查运行时、工具 effects 和 Trace capability quality。</span><span class="lang-en" lang="en">These seven tools make up the analysis lifecycle. A trace is converted once; later runs reuse the database, capabilities, and evidence store in the session, with runtime, tool effects, and trace capability checks.</span></p>
         </div>
         <div class="tool-detail">
           <div class="tool-detail__row"><div class="tool-detail__name">open_trace</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">转换 HTrace、探测真实能力并创建（或复用）会话；同一目标重复打开是幂等的。</span><span class="lang-en" lang="en">Convert the HTrace, detect actual capabilities, and create or reuse a session. Reopening the same target is idempotent.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">close_trace</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">关闭会话；<code>purge_workspace=true</code> 时删除转换工作区。</span><span class="lang-en" lang="en">Close the session; <code>purge_workspace=true</code> removes the conversion workspace.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">list_traces</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">列出会话快照：Trace 能力、Evidence 数量、可用工具和分析进度。</span><span class="lang-en" lang="en">List session snapshots: capabilities, evidence count, available tools, and analysis progress.</span></div></div>
+          <div class="tool-detail__row"><div class="tool-detail__name">inspect_runtime</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">返回 agent / 工具链指纹、每个工具声明的 effects 与 phase，以及可选 Trace 的 capability quality；用于判断结果是否可信、测量阶段是否混入副作用工具。</span><span class="lang-en" lang="en">Return agent/toolchain fingerprints, each tool's declared effects and phase, and optional trace capability quality; used to judge whether results are trustworthy and whether measurement phases mixed in side-effect tools.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">begin_analysis</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">声明场景、现象和边界，创建分析上下文；返回预载证据、Skill、预算状态和场景预分析错误。</span><span class="lang-en" lang="en">Declare the scenario, symptom, and boundaries; create an analysis context and return preloaded evidence, skills, budget state, and preflight errors.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">submit_analysis_result</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">提交语义 Draft；应用层执行证据约束、归一化和确定性校验，失败会返回可修正错误。</span><span class="lang-en" lang="en">Submit the semantic draft. The application enforces evidence constraints, normalisation, and deterministic validation; failures return fixable errors.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">render_report</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">写出 findings、evidence、unknowns、validation 与 run 元数据，并渲染自包含 HTML 报告。</span><span class="lang-en" lang="en">Write findings, evidence, unknowns, validation, and run metadata, then render a self-contained HTML report.</span></div></div>
@@ -139,7 +160,7 @@
       <div class="container">
         <div class="section-head section-head--wide">
           <h2 class="section-title" id="trace-title"><span class="lang-zh" lang="zh-CN">Trace 取证工具</span><span class="lang-en" lang="en">Trace inspection tools</span></h2>
-          <p class="section-intro"><span class="lang-zh" lang="zh-CN">16 个只读工具。调用时会检查当前 Trace 的能力、预算和输入契约；能力不足返回 <code>CAPABILITY_MISSING</code>。</span><span class="lang-en" lang="en">Sixteen read-only tools. Each call checks trace capability, budget, and input contract; missing support returns <code>CAPABILITY_MISSING</code>.</span></p>
+          <p class="section-intro"><span class="lang-zh" lang="zh-CN">19 个只读工具。调用时会检查当前 Trace 的能力、预算和输入契约；能力不足返回 <code>CAPABILITY_MISSING</code>。</span><span class="lang-en" lang="en">Nineteen read-only tools. Each call checks trace capability, budget, and input contract; missing support returns <code>CAPABILITY_MISSING</code>.</span></p>
         </div>
 
         <h3 class="tool-subhead"><span class="lang-zh" lang="zh-CN">概览与边界</span><span class="lang-en" lang="en">Overview and boundaries</span></h3>
@@ -178,6 +199,13 @@
           <div class="tool-detail__row"><div class="tool-detail__name">inspect_perf_profile</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">在精确问题窗口和进程/线程范围内聚合 Perf 样本：采集配置、样本权重、线程与 CPU 分布、符号化率、应用热点和调用上下文；只在存在真实 perf-samples 时开放。</span><span class="lang-en" lang="en">Aggregate Perf samples for a precise window and process/thread range: collection config, sample weights, thread and CPU distribution, symbolisation, app hotspots, and call context. Available only when real perf-samples exist.</span></div></div>
         </div>
 
+
+        <h3 class="tool-subhead"><span class="lang-zh" lang="zh-CN">GC、IPC 与关键路径</span><span class="lang-en" lang="en">GC, IPC, and critical path</span></h3>
+        <div class="tool-detail">
+          <div class="tool-detail__row"><div class="tool-detail__name">inspect_gc</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">汇总 GC 表或 callstack 中的 GC 事件；表结构不明时返回可用表和列，不把缺失当成没有 GC。</span><span class="lang-en" lang="en">Summarise GC events from GC tables or callstacks; when table structure is unclear, return available tables and columns instead of treating missing data as no GC.</span></div></div>
+          <div class="tool-detail__row"><div class="tool-detail__name">inspect_ipc</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">汇总 Binder 表、Binder 事务配对或 callstack 中的 Binder/IPC 事件，返回事务延迟和可用的表结构。</span><span class="lang-en" lang="en">Summarise Binder tables, paired Binder transactions, or callstack Binder/IPC events; return transaction latency and available table structure.</span></div></div>
+          <div class="tool-detail__row"><div class="tool-detail__name">inspect_critical_path</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">联合一个关键线程的调度/wakeup、限定 TID 的 Perf 归因、以及 Binder/IPC 与 GC 事件；子分析不可用时显式返回 unavailable，不把缺失当成无问题。</span><span class="lang-en" lang="en">Combine one critical thread's scheduling/wakeup, Perf attribution limited to its TIDs, and Binder/IPC and GC events; unavailable sub-analyses return unavailable instead of implying no problem.</span></div></div>
+        </div>
         <p class="tool-detail-note"><span class="lang-zh" lang="zh-CN">工具返回确定性的摘要和 Evidence ID。超过内联预算时，完整数据保留在会话中，用 <code>get_evidence</code> 按路径和分页读取。</span><span class="lang-en" lang="en">Tools return deterministic summaries and Evidence IDs. Above the inline budget, the full payload stays in the session and is paged through <code>get_evidence</code>.</span></p>
       </div>
     </section>
@@ -186,10 +214,11 @@
       <div class="container">
         <div class="section-head section-head--wide">
           <h2 class="section-title" id="project-title"><span class="lang-zh" lang="zh-CN">项目与文件分析</span><span class="lang-en" lang="en">Project and file analysis</span></h2>
-          <p class="section-intro"><span class="lang-zh" lang="zh-CN">3 个工具处理本地工程和结果文件：静态审计源码启动路径、批量聚类 Tag-Based 完成时延，以及找出仍带符号的 native 库。</span><span class="lang-en" lang="en">Three tools work on local project and result files: statically audit a startup path, cluster batch Tag-Based completion latency, and find native libraries that still carry symbols.</span></p>
+          <p class="section-intro"><span class="lang-zh" lang="zh-CN">4 个工具处理本地工程和结果文件：静态审计源码启动路径、批量聚类 Tag-Based 完成时延、把 ArkTS/native 符号归属到源码 file:line，以及找出仍带符号的 native 库。</span><span class="lang-en" lang="en">Four tools work on local project and result files: statically audit a startup path, cluster batch Tag-Based completion latency, attribute ArkTS/native symbols to source file:line, and find native libraries that still carry symbols.</span></p>
         </div>
         <div class="tool-detail">
           <div class="tool-detail__row"><div class="tool-detail__name">audit_startup_code</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">静态扫描 HarmonyOS 工程启动路径：重 import、<code>export *</code>、顶层求值、同步 IO、启动初始化和网络时机，输出 AP、收益、成本与优先级的候选。</span><span class="lang-en" lang="en">Statically scan a HarmonyOS project's startup path for heavy imports, <code>export *</code>, top-level evaluation, sync IO, startup initialization, and network timing; return candidates with AP, benefit, cost, and priority.</span></div></div>
+          <div class="tool-detail__row"><div class="tool-detail__name">attribute_source</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">扫描工程源码，将 ArkTS/native 符号（class / function / 方法名）匹配到 <code>file:line</code>，返回声明/调用候选和置信排序。</span><span class="lang-en" lang="en">Scan project source to match ArkTS/native symbols (class, function, method) to <code>file:line</code>, returning declaration/call candidates and confidence ordering.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">find_unstripped_libraries</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">扫描 HarmonyOS <code>build/</code> 下的 <code>.so</code>，找出仍带 <code>.symtab</code>/<code>.debug_info</code> 的库，可复制到本地供 symbol recovery 使用。</span><span class="lang-en" lang="en">Scan <code>.so</code> files under a HarmonyOS <code>build/</code> directory for remaining <code>.symtab</code>/<code>.debug_info</code> and copy them locally for symbol recovery.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">cluster_tag_latency</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">递归聚类 <code>result-completion-latency.csv</code> 的线程热点，输出用例、聚类、热点和 P50/P95/max；可写 JSON/CSV/HTML。</span><span class="lang-en" lang="en">Recursively cluster thread hotspots in <code>result-completion-latency.csv</code> and report cases, clusters, hotspots, and P50/P95/max; optionally write JSON/CSV/HTML.</span></div></div>
         </div>
@@ -231,7 +260,7 @@
       <div class="container">
         <div class="section-head section-head--wide">
           <h2 class="section-title" id="device-title"><span class="lang-zh" lang="zh-CN">设备、构建<br>与环境（opt-in）</span><span class="lang-en" lang="en">Device, build<br>and environment (opt-in)</span></h2>
-          <p class="section-intro"><span class="lang-zh" lang="zh-CN">这 21 个工具只在启动 server 时带 <code>--enable-device</code> 才会出现。构建、签名和安装工具完成代码到设备的闭环；设备、内存与抓取工具会真实操作设备；多轮 testcase 会重复抓取；应用包与 native 库工具读取本地文件。它们不在 Trace evidence 预算内。</span><span class="lang-en" lang="en">These 21 tools appear only when the server starts with <code>--enable-device</code>. Build, signing, and install tools close the loop from code to device; device, memory, capture, and testcase tools operate the device; app-package and native-library tools read local files. They sit outside the trace-evidence budget.</span></p>
+          <p class="section-intro"><span class="lang-zh" lang="zh-CN">这 22 个工具只在启动 server 时带 <code>--enable-device</code> 才会出现。构建、签名和安装工具完成代码到设备的闭环；设备、内存与抓取工具会真实操作设备；生成和运行 testcase 会操作 UI 并抓取；应用包与 native 库工具读取本地文件。它们不在 Trace evidence 预算内。</span><span class="lang-en" lang="en">These 22 tools appear only when the server starts with <code>--enable-device</code>. Build, signing, and install tools close the loop from code to device; device, memory, capture, and testcase tools operate the device; app-package and native-library tools read local files. They sit outside the trace-evidence budget.</span></p>
         </div>
         <div class="tool-detail">
           <div class="tool-detail__row"><div class="tool-detail__name">inspect_device</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">读取 HarmonyOS 设备、系统版本、API、ABI、已安装 Bundle 和可用 hitrace 类别。</span><span class="lang-en" lang="en">Read the HarmonyOS device, system version, API, ABI, installed bundles, and available hitrace categories.</span></div></div>
@@ -241,6 +270,7 @@
           <div class="tool-detail__row"><div class="tool-detail__name">pull_artifact</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">通过 hdc 从 <code>/data/local/tmp/</code> 拉取 Trace、截图或日志，返回本地路径、大小和 SHA-256。</span><span class="lang-en" lang="en">Pull traces, screenshots, or logs from <code>/data/local/tmp/</code> over hdc, returning the local path, size, and SHA-256.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">capture_trace</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">用 hiprofiler_cmd 抓 Trace，支持 ui / startup / memory / io / network / full / perf preset；可在抓取期间执行 UI steps，默认抓完自动打开 Trace。</span><span class="lang-en" lang="en">Capture with hiprofiler_cmd using ui / startup / memory / io / network / full / perf presets. UI steps can run during capture, and the trace opens automatically by default.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">capture_heap_snapshot</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">通过 <code>hidumper --mem-jsheap</code> 抓取 Ark heap snapshot，自动定位 <code>jsheap-*</code> 文件并通过 hdc 拉回。</span><span class="lang-en" lang="en">Capture an Ark heap snapshot through <code>hidumper --mem-jsheap</code>, locate the <code>jsheap-*</code> file, and pull it back over hdc.</span></div></div>
+          <div class="tool-detail__row"><div class="tool-detail__name">generate_testcase</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">从当前屏幕 UI 树生成候选 testcase（不执行动作），可保存为 testcase JSON；需要人工选择后再交给 <code>run_testcase</code>。</span><span class="lang-en" lang="en">Generate candidate testcases from the current UI tree without performing actions, optionally save them as testcase JSON, and pass a human-selected case to <code>run_testcase</code>.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">run_testcase</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">运行可复用 testcase：按轮次执行 launch/setup/steps 并抓取 Trace，用于 native-memory 多轮回归；可自动比较 native memory。</span><span class="lang-en" lang="en">Run reusable testcases: execute launch/setup/steps and capture a trace each round for native-memory regressions, with optional native-memory comparison.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">inspect_environment</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">只读检查 hdc、Command Line Tools、ohpm / hvigor / Java / Node 和官方下载页；不安装、不修改环境。</span><span class="lang-en" lang="en">Read-only check of hdc, Command Line Tools, ohpm / hvigor / Java / Node, and the official download page; installs and modifies nothing.</span></div></div>
           <div class="tool-detail__row"><div class="tool-detail__name">install_environment</div><div class="tool-detail__desc"><span class="lang-zh" lang="zh-CN">在 <code>confirm=true</code> 时把 Command Line Tools 安装到 <code>~/.diting/tools</code> 并注册 hdc；URL 安装必须提供 SHA-256。</span><span class="lang-en" lang="en">With <code>confirm=true</code>, install Command Line Tools into <code>~/.diting/tools</code> and register hdc. URL installs require a SHA-256.</span></div></div>
@@ -493,10 +523,10 @@ npx diting-agents@latest mcp \
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-brand__logos">
-            <img class="footer-squad-logo" src="assets/img/harmony-squad-logo-light.png" alt="鸿蒙突击队" width="720" height="360" loading="lazy">
+            <img class="footer-squad-logo" src="assets/img/harmony-squad-logo-light.png?v=20261215" alt="鸿蒙突击队" width="320" height="160" loading="lazy">
             <span class="footer-brand__sep" aria-hidden="true"></span>
             <a class="brand" href="index.html" aria-label="Diting — Home">
-              <img class="brand-logo" src="assets/img/logo-mark.png" alt="" width="34" height="34">
+              <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="34" height="34">
               <span class="brand-text">Diting</span>
             </a>
           </div>

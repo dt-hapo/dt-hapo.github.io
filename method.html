@@ -5,7 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Analysis — Diting</title>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
-  <meta name="description" content="DitingAgent end-to-end workflow: edit, build, sign, install, launch, trace capture, four latency and jank scenarios, heap and native memory analysis, and evidence-backed reporting.">
+  <meta name="description" content="DitingAgent end-to-end workflow: edit, build, sign, install, launch, trace capture, GC/IPC and critical-path evidence, source attribution, four latency and jank scenarios, heap and native memory analysis, and evidence-backed reporting.">
+  <link rel="canonical" href="https://diting.work/method.html">
+  <link rel="alternate" hreflang="en" href="https://diting.work/method.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://diting.work/method.html?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://diting.work/method.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Diting">
+  <meta property="og:title" content="Analysis — Diting">
+  <meta property="og:description" content="DitingAgent end-to-end workflow: edit, build, sign, install, launch, trace capture, GC/IPC and critical-path evidence, source attribution, four latency and jank scenarios, heap and native memory analysis, and evidence-backed reporting.">
+  <meta property="og:url" content="https://diting.work/method.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://diting.work/assets/img/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Analysis — Diting">
+  <meta name="twitter:description" content="DitingAgent end-to-end workflow: edit, build, sign, install, launch, trace capture, GC/IPC and critical-path evidence, source attribution, four latency and jank scenarios, heap and native memory analysis, and evidence-backed reporting.">
+  <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -44,7 +64,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Diting — Home">
-        <img class="brand-logo" src="assets/img/logo-mark.png" alt="" width="36" height="36">
+        <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="36" height="36">
         <span class="brand-text">Diting</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
@@ -307,7 +327,7 @@ begin_analysis(
           <div class="step">
             <span class="step__num">03</span>
             <h3 class="step__title"><span class="lang-zh" lang="zh-CN">按场景取证</span><span class="lang-en" lang="en">Inspect by scenario</span><code>inspect_*</code></h3>
-            <p class="step__copy"><span class="lang-zh" lang="zh-CN">工具面包含 16 个 Trace 取证工具，按能力开放；每个结果都有预算、摘要和 Evidence ID。大结果留在会话里，用 <code>get_evidence</code> 按路径和分页读取。</span><span class="lang-en" lang="en">The surface includes 16 trace inspection tools, gated by capability. Every result has a budget, summary, and Evidence ID. Large results stay in-session and are paged with <code>get_evidence</code>.</span></p>
+            <p class="step__copy"><span class="lang-zh" lang="zh-CN">工具面包含 19 个 Trace 取证工具，按能力开放；每个结果都有预算、摘要和 Evidence ID。大结果留在会话里，用 <code>get_evidence</code> 按路径和分页读取。</span><span class="lang-en" lang="en">The surface includes 19 trace inspection tools, gated by capability. Every result has a budget, summary, and Evidence ID. Large results stay in-session and are paged with <code>get_evidence</code>.</span></p>
           </div>
           <div class="step">
             <span class="step__num">04</span>
@@ -320,6 +340,11 @@ begin_analysis(
             <p class="step__copy"><span class="lang-zh" lang="zh-CN">输出 self-contained <code>report.html</code>，并保留 findings、evidence、validation 和 run 元数据。报告可以离线打开，也可以直接归档。</span><span class="lang-en" lang="en">Writes a self-contained <code>report.html</code> and keeps findings, evidence, validation, and run metadata. The report opens offline and can be archived directly.</span></p>
           </div>
         </div>
+
+        <p class="method-note">
+          <span class="lang-zh" lang="zh-CN">跨场景补充：<code>inspect_gc</code>、<code>inspect_ipc</code>、<code>inspect_critical_path</code> 把 GC、Binder/IPC 和关键线程连起来；<code>attribute_source</code> 把 ArkTS/native 符号落到源码 <code>file:line</code>。</span>
+          <span class="lang-en" lang="en">Cross-scenario additions: <code>inspect_gc</code>, <code>inspect_ipc</code>, and <code>inspect_critical_path</code> connect GC, Binder/IPC, and critical threads; <code>attribute_source</code> maps ArkTS/native symbols to source <code>file:line</code>.</span>
+        </p>
       </div>
     </section>
 
@@ -697,7 +722,7 @@ begin_analysis(
             </ul>
           </div>
           <div>
-            <h3><span class="lang-zh" lang="zh-CN">模型</span><span class="lang-en" lang="en">Model</span></h3>
+            <h3><span class="lang-zh" lang="zh-CN">宿主 Agent</span><span class="lang-en" lang="en">Host agent</span></h3>
             <ul>
               <li><span class="lang-zh" lang="zh-CN">在候选边界中选择符合业务语义的那个。</span><span class="lang-en" lang="en">Choose the boundary that matches business semantics.</span></li>
               <li><span class="lang-zh" lang="zh-CN">决定下一步调用哪个取证工具。</span><span class="lang-en" lang="en">Decide which evidence tool to call next.</span></li>
@@ -706,7 +731,7 @@ begin_analysis(
           </div>
         </div>
         <div class="callout">
-          <p><span class="lang-zh" lang="zh-CN">宿主模型不重新计算线程分布、CPU 状态、唤醒链或 Perf Profile；这些确定性对象由应用层从 Evidence 合并。模型通过 工具读取 Trace，不能绕过工具访问原始数据库。</span><span class="lang-en" lang="en">The host model does not recompute thread profiles, CPU states, wake-up chains, or Perf profiles; the application merges those objects from evidence. The model reads the trace through tools and cannot access the raw database directly.</span></p>
+          <p><span class="lang-zh" lang="zh-CN">宿主 Agent 不重新计算线程分布、CPU 状态、唤醒链或 Perf Profile；这些确定性对象由应用层从 Evidence 合并。宿主 Agent 通过工具读取 Trace，不能绕过工具访问原始数据库。</span><span class="lang-en" lang="en">The host agent does not recompute thread profiles, CPU states, wake-up chains, or Perf profiles; the application merges those objects from evidence. The host agent reads the trace through tools and cannot access the raw database directly.</span></p>
         </div>
       </div>
     </section>
@@ -726,10 +751,10 @@ begin_analysis(
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-brand__logos">
-            <img class="footer-squad-logo" src="assets/img/harmony-squad-logo-light.png" alt="鸿蒙突击队" width="720" height="360" loading="lazy">
+            <img class="footer-squad-logo" src="assets/img/harmony-squad-logo-light.png?v=20261215" alt="鸿蒙突击队" width="320" height="160" loading="lazy">
             <span class="footer-brand__sep" aria-hidden="true"></span>
             <a class="brand" href="index.html" aria-label="Diting — Home">
-              <img class="brand-logo" src="assets/img/logo-mark.png" alt="" width="34" height="34">
+              <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="34" height="34">
               <span class="brand-text">Diting</span>
             </a>
           </div>
