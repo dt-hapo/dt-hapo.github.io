@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Diting — End-to-end HarmonyOS app performance analysis</title>
+  <title>DitingAgent (Diting) — HarmonyOS Performance Analysis & Trace Inspection</title>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
-  <meta name="description" content="DitingAgent closes the loop from code change and build through sign, install, launch, trace capture, and evidence-backed HarmonyOS performance analysis, driven by the host agent.">
+  <meta name="description" content="DitingAgent (Diting) is a HarmonyOS performance analysis MCP server and trace workflow: cold start, response and completion latency, frame jank, GC/IPC, heap and native memory, and evidence-backed reports. Explore the 60-second intro and 71 tools.">
   <link rel="canonical" href="https://diting.work/">
   <link rel="alternate" hreflang="en" href="https://diting.work/">
-  <link rel="alternate" hreflang="zh-CN" href="https://diting.work/?lang=zh">
+  <link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/">
   <link rel="alternate" hreflang="x-default" href="https://diting.work/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Diting">
-  <meta property="og:title" content="Diting — End-to-end HarmonyOS app performance analysis">
-  <meta property="og:description" content="DitingAgent closes the loop from code change and build through sign, install, launch, trace capture, and evidence-backed HarmonyOS performance analysis, driven by the host agent.">
+  <meta property="og:title" content="DitingAgent (Diting) — HarmonyOS Performance Analysis &amp; Trace Inspection">
+  <meta property="og:description" content="DitingAgent (Diting) is a HarmonyOS performance analysis MCP server and trace workflow: cold start, response and completion latency, frame jank, GC/IPC, heap and native memory, and evidence-backed reports. Explore the 60-second intro and 71 tools.">
   <meta property="og:url" content="https://diting.work/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
@@ -23,9 +23,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Diting — End-to-end HarmonyOS app performance analysis">
-  <meta name="twitter:description" content="DitingAgent closes the loop from code change and build through sign, install, launch, trace capture, and evidence-backed HarmonyOS performance analysis, driven by the host agent.">
+  <meta name="twitter:title" content="DitingAgent (Diting) — HarmonyOS Performance Analysis &amp; Trace Inspection">
+  <meta name="twitter:description" content="DitingAgent (Diting) is a HarmonyOS performance analysis MCP server and trace workflow: cold start, response and completion latency, frame jank, GC/IPC, heap and native memory, and evidence-backed reports. Explore the 60-second intro and 71 tools.">
   <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
+  <meta name="keywords" content="Diting, DitingAgent, 谛听, 鸿蒙性能, 鸿蒙性能分析, 鸿蒙卡顿分析, 鸿蒙 Trace, 鸿蒙内存分析, HarmonyOS performance analysis, HarmonyOS Trace analysis, HarmonyOS performance tools">
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -33,21 +34,142 @@
       document.documentElement.classList.add("js");
       try {
         var queryLang = new URLSearchParams(location.search).get("lang");
-        var storedLang = localStorage.getItem("diting-lang");
+        var storedLang = localStorage.getItem("diting-lang-v2");
         if (queryLang === "en" || (!queryLang && storedLang === "en")) {
           document.documentElement.lang = "en";
         }
       } catch (error) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261125-8">
-  <link rel="stylesheet" href="assets/css/redesign.css?v=20261125-8">
-  <link rel="stylesheet" href="assets/css/theme.css?v=20261125-8">
-  <link rel="stylesheet" href="assets/css/chrome.css?v=20261125-8">
-  <link rel="stylesheet" href="assets/css/clean.css?v=20261125-8">
-  <link rel="stylesheet" href="assets/css/polish.css?v=20261125-8">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/redesign.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/theme.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/chrome.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/clean.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/polish.css?v=20261215-1">
+  <script type="application/ld+json" id="structured-data">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://diting.work/#website",
+      "url": "https://diting.work/",
+      "name": "Diting",
+      "alternateName": [
+        "DitingAgent",
+        "谛听"
+      ],
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://diting.work/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://diting.work/#organization",
+      "name": "DitingAgent",
+      "url": "https://diting.work/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://diting.work/assets/img/diting-logo.png"
+      },
+      "sameAs": [
+        "https://github.com/dt-hapo/dt-hapo.github.io",
+        "https://gitcode.com/diting/DitingAgent",
+        "https://atomgit.com/diting/DitingAgent",
+        "https://www.npmjs.com/package/diting-agents",
+        "https://pypi.org/project/diting-agent/"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://diting.work/#software",
+      "name": "DitingAgent",
+      "alternateName": [
+        "Diting",
+        "谛听"
+      ],
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "HarmonyOS",
+      "url": "https://diting.work/",
+      "description": "DitingAgent is a HarmonyOS performance analysis MCP server for trace conversion, bounded evidence inspection, deterministic validation, and evidence-backed HTML reports.",
+      "featureList": [
+        "Cold start analysis",
+        "Response and completion latency",
+        "Frame rate and jank",
+        "GC and Binder/IPC evidence",
+        "Heap and native memory analysis",
+        "Build, sign, install, and trace capture"
+      ],
+      "sameAs": [
+        "https://github.com/dt-hapo/dt-hapo.github.io",
+        "https://gitcode.com/diting/DitingAgent",
+        "https://atomgit.com/diting/DitingAgent",
+        "https://www.npmjs.com/package/diting-agents",
+        "https://pypi.org/project/diting-agent/"
+      ],
+      "publisher": {
+        "@id": "https://diting.work/#organization"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://diting.work/#video-en",
+      "name": "Diting in 60 seconds",
+      "description": "A 60-second introduction to DitingAgent: from a single dropped frame to a traceable evidence chain.",
+      "thumbnailUrl": "https://diting.work/assets/img/diting-english-poster.webp",
+      "uploadDate": "2026-11-11",
+      "contentUrl": "https://diting.work/assets/video/diting-english.mp4",
+      "duration": "PT1M",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://diting.work/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is DitingAgent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DitingAgent (Diting, 谛听) is a HarmonyOS performance analysis MCP server. It does not run its own model: the host agent makes decisions, while DitingAgent converts traces, exposes bounded evidence tools, validates analysis drafts, and renders evidence-backed HTML reports."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which HarmonyOS performance problems does it cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It covers four time-bound scenarios — cold start, response latency, completion latency, and frame rate/jank — plus heap and native memory analysis, GC and Binder/IPC evidence, critical-path correlation, and ArkTS/native source attribution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do DitingAgent and the host agent divide work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The host agent chooses the scenario, boundary, and next tool. DitingAgent performs deterministic conversion, capability checks, bounded inspection, evidence storage, validation, and reporting; the report returns to the agent for the next code change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install and capture a trace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run npx diting-agents@latest setup to register a host agent, then follow the install page for doctor and device setup. Device, build, and capture tools require --enable-device; an existing HTrace can be analyzed without device access."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
-<body data-page="index" data-title-zh="Diting — 端到端鸿蒙应用性能分析" data-title-en="Diting — End-to-end HarmonyOS app performance analysis">
+<body data-page="index" data-title-zh="DitingAgent（谛听/Diting）— 鸿蒙性能分析与 Trace 取证" data-title-en="DitingAgent (Diting) — HarmonyOS Performance Analysis &amp; Trace Inspection">
   <a class="skip-link" href="#main"><span class="lang-zh" lang="zh-CN">跳到主要内容</span><span class="lang-en" lang="en">Skip to content</span></a>
 
   <div class="utility-bar">
@@ -62,12 +184,12 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Diting — Home">
+      <a class="brand" href="/" aria-label="Diting — Home">
         <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="36" height="36">
         <span class="brand-text">Diting</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a class="nav-link" href="index.html" aria-current="page"><span class="lang-zh" lang="zh-CN">概览</span><span class="lang-en" lang="en">Overview</span></a>
+        <a class="nav-link" href="/" aria-current="page"><span class="lang-zh" lang="zh-CN">概览</span><span class="lang-en" lang="en">Overview</span></a>
         <a class="nav-link" href="method.html"><span class="lang-zh" lang="zh-CN">分析</span><span class="lang-en" lang="en">Analysis</span></a>
         <a class="nav-link" href="tools.html"><span class="lang-zh" lang="zh-CN">工具</span><span class="lang-en" lang="en">Tools</span></a>
         <a class="nav-link nav-link--mobile-install" href="install.html"><span class="lang-zh" lang="zh-CN">安装</span><span class="lang-en" lang="en">Install</span></a>
@@ -373,6 +495,36 @@ begin_analysis(
       </div>
     </section>
 
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head section-head--wide">
+          <h2 class="section-title" id="faq-title"><span class="lang-zh" lang="zh-CN">常见问题</span><span class="lang-en" lang="en">Frequently asked questions</span></h2>
+          <p class="section-intro">
+            <span class="lang-zh" lang="zh-CN">关于 DitingAgent 的定位、鸿蒙性能分析范围、宿主 Agent 分工和开始方式。</span>
+            <span class="lang-en" lang="en">What DitingAgent is, which HarmonyOS performance problems it covers, how it shares work with the host agent, and how to start.</span>
+          </p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">DitingAgent 是什么？</span><span class="lang-en" lang="en">What is DitingAgent?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">DitingAgent（Diting / 谛听）是面向鸿蒙应用的性能分析 MCP server。它不内置模型：宿主 Agent 负责判断，DitingAgent 负责 Trace 转换、有界取证、证据校验和生成可追溯的 HTML 报告。</span><span class="lang-en" lang="en">DitingAgent (Diting, 谛听) is a HarmonyOS performance analysis MCP server. It does not run its own model: the host agent makes decisions, while DitingAgent converts traces, exposes bounded evidence tools, validates analysis drafts, and renders evidence-backed HTML reports.</span></p>
+          </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">它能分析哪些鸿蒙性能问题？</span><span class="lang-en" lang="en">Which HarmonyOS performance problems does it cover?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">覆盖四类时间边界场景：冷启动、响应时延、完成时延、帧率与卡顿；同时支持堆内存与 native 内存分析、GC 与 Binder/IPC 取证、关键路径关联，以及 ArkTS/native 源码归因。</span><span class="lang-en" lang="en">It covers four time-bound scenarios — cold start, response latency, completion latency, and frame rate/jank — plus heap and native memory analysis, GC and Binder/IPC evidence, critical-path correlation, and ArkTS/native source attribution.</span></p>
+          </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">DitingAgent 和宿主 Agent 怎么分工？</span><span class="lang-en" lang="en">How do DitingAgent and the host agent divide work?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">宿主 Agent 负责选择场景、边界和下一步工具；DitingAgent 负责确定性转换、能力检查、有界取证、Evidence 存储、校验和报告。报告回到 Agent 后，驱动下一次代码改动。</span><span class="lang-en" lang="en">The host agent chooses the scenario, boundary, and next tool. DitingAgent performs deterministic conversion, capability checks, bounded inspection, evidence storage, validation, and reporting; the report returns to the agent for the next code change.</span></p>
+          </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">如何安装并抓一份 Trace？</span><span class="lang-en" lang="en">How do I install and capture a trace?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">运行 <code>npx diting-agents@latest setup</code> 注册宿主 Agent，再按安装页完成 doctor 和设备配置。设备、构建与抓取工具需要 <code>--enable-device</code>；已有 HTrace 无需设备即可分析。</span><span class="lang-en" lang="en">Run <code>npx diting-agents@latest setup</code> to register a host agent, then follow the install page for doctor and device setup. Device, build, and capture tools require <code>--enable-device</code>; an existing HTrace can be analyzed without device access.</span></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--tint" aria-labelledby="report-title">
       <div class="container">
         <div class="report-split">
@@ -464,7 +616,7 @@ begin_analysis(
           <div class="footer-brand__logos">
             <img class="footer-squad-logo" src="assets/img/harmony-squad-logo-light.png?v=20261215" alt="鸿蒙突击队" width="320" height="160" loading="lazy">
             <span class="footer-brand__sep" aria-hidden="true"></span>
-            <a class="brand" href="index.html" aria-label="Diting — Home">
+            <a class="brand" href="/" aria-label="Diting — Home">
               <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="34" height="34">
               <span class="brand-text">Diting</span>
             </a>
@@ -477,7 +629,7 @@ begin_analysis(
         <div class="footer-links">
           <div class="footer-col">
             <h3><span class="lang-zh" lang="zh-CN">产品</span><span class="lang-en" lang="en">Product</span></h3>
-            <a href="index.html"><span class="lang-zh" lang="zh-CN">概览</span><span class="lang-en" lang="en">Overview</span></a>
+            <a href="/"><span class="lang-zh" lang="zh-CN">概览</span><span class="lang-en" lang="en">Overview</span></a>
             <a href="method.html"><span class="lang-zh" lang="zh-CN">分析</span><span class="lang-en" lang="en">Analysis</span></a>
             <a href="tools.html"><span class="lang-zh" lang="zh-CN">工具</span><span class="lang-en" lang="en">Tools</span></a>
             <a href="install.html"><span class="lang-zh" lang="zh-CN">安装</span><span class="lang-en" lang="en">Install</span></a>
@@ -507,6 +659,7 @@ begin_analysis(
         <span>© 2026 DitingAgent</span>
         <span class="footer-meta__note">HarmonyOS App Performance Analysis</span>
         <div class="footer-meta__links">
+          <a href="/zh/" hreflang="zh-CN" lang="zh-CN">中文</a>
           <a href="#main"><span class="lang-zh" lang="zh-CN">回到顶部 ↑</span><span class="lang-en" lang="en">Back to top ↑</span></a>
           <a href="https://github.com/dt-hapo/dt-hapo.github.io" target="_blank" rel="noopener noreferrer">Source ↗</a>
         </div>
@@ -514,6 +667,6 @@ begin_analysis(
     </div>
   </footer>
 
-  <script src="assets/js/site.js?v=20261111-1" defer></script>
+  <script src="assets/js/site.js?v=20261215-1" defer></script>
 </body>
 </html>

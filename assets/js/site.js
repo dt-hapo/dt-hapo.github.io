@@ -2,6 +2,7 @@
   "use strict";
 
   const root = document.documentElement;
+  const staticLanguage = root.getAttribute("data-static-lang");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* -----------------------------------------------------------------------
@@ -51,24 +52,55 @@
     }
   }
 
+  function languageTarget(language) {
+    let path = window.location.pathname;
+    const isZh = path === "/zh" || path.startsWith("/zh/");
+    if (language === "zh") {
+      if (!isZh) {
+        if (path === "/" || path === "/index.html") path = "/zh/";
+        else path = "/zh" + path;
+      }
+    } else if (isZh) {
+      path = path.replace(/^\/zh(?=\/|$)/, "") || "/";
+      if (path === "/index.html") path = "/";
+    }
+    const url = new URL(window.location.href);
+    url.pathname = path;
+    url.searchParams.delete("lang");
+    return url.toString();
+  }
+
   languageButtons.forEach(function (button) {
     button.addEventListener("click", function () {
       const language = button.getAttribute("data-set-lang");
-      setLanguage(language, true);
-      updateLanguageUrl(language);
+      const target = languageTarget(language);
+      try {
+        localStorage.setItem("diting-lang-v2", language);
+      } catch (error) {
+        /* Storage may be unavailable in private contexts. */
+      }
+      if (new URL(target).pathname !== window.location.pathname) {
+        window.location.href = target;
+      } else {
+        setLanguage(language, true);
+      }
     });
   });
 
-  try {
-    const queryLanguage = new URLSearchParams(window.location.search).get("lang");
-    if (queryLanguage === "en" || queryLanguage === "zh") {
-      setLanguage(queryLanguage, true);
-    } else {
-      const storedLanguage = localStorage.getItem("diting-lang-v2");
-      setLanguage(storedLanguage === "zh" ? "zh" : "en", false);
+  if (staticLanguage === "zh" || staticLanguage === "en") {
+    setLanguage(staticLanguage, false);
+  } else {
+    try {
+      const queryLanguage = new URLSearchParams(window.location.search).get("lang");
+      if (queryLanguage === "en" || queryLanguage === "zh") {
+        setLanguage(queryLanguage, true);
+      } else {
+        const storedLanguage = localStorage.getItem("diting-lang-v2");
+        setLanguage(storedLanguage === "zh" ? "zh" : "en", false);
+      }
+    } catch (error) {
+      setLanguage(currentLanguage(), false);
     }
-  } catch (error) {
-    setLanguage(currentLanguage(), false);
   }
 
   document.addEventListener("langchange", function (event) {

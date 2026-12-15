@@ -3,7 +3,15 @@
   <url>
     <loc>https://diting.work/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://diting.work/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://diting.work/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://diting.work/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diting.work/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://diting.work/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -11,7 +19,15 @@
   <url>
     <loc>https://diting.work/method.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://diting.work/method.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/method.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/method.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://diting.work/method.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://diting.work/zh/method.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diting.work/method.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/method.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://diting.work/method.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -19,7 +35,15 @@
   <url>
     <loc>https://diting.work/tools.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://diting.work/tools.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/tools.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://diting.work/tools.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://diting.work/zh/tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diting.work/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/tools.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://diting.work/tools.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -27,7 +51,15 @@
   <url>
     <loc>https://diting.work/install.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://diting.work/install.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/install.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/install.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://diting.work/install.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://diting.work/zh/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://diting.work/install.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/install.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://diting.work/install.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

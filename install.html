@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install and host setup — Diting</title>
+  <title>Install DitingAgent — HarmonyOS Performance Analysis Setup</title>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
-  <meta name="description" content="Install DitingAgent with npx: Node.js 18+, Python 3.12+, host registration, health checks, and 22 optional HarmonyOS device and build tools.">
+  <meta name="description" content="Install DitingAgent with npx, register a host agent, run health checks, and enable 22 optional HarmonyOS device and build tools for build, sign, install, trace capture, and testcases.">
   <link rel="canonical" href="https://diting.work/install.html">
   <link rel="alternate" hreflang="en" href="https://diting.work/install.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://diting.work/install.html?lang=zh">
+  <link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/install.html">
   <link rel="alternate" hreflang="x-default" href="https://diting.work/install.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Diting">
-  <meta property="og:title" content="Install and host setup — Diting">
-  <meta property="og:description" content="Install DitingAgent with npx: Node.js 18+, Python 3.12+, host registration, health checks, and 22 optional HarmonyOS device and build tools.">
+  <meta property="og:title" content="Install DitingAgent — HarmonyOS Performance Analysis Setup">
+  <meta property="og:description" content="Install DitingAgent with npx, register a host agent, run health checks, and enable 22 optional HarmonyOS device and build tools for build, sign, install, trace capture, and testcases.">
   <meta property="og:url" content="https://diting.work/install.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
@@ -23,9 +23,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Install and host setup — Diting">
-  <meta name="twitter:description" content="Install DitingAgent with npx: Node.js 18+, Python 3.12+, host registration, health checks, and 22 optional HarmonyOS device and build tools.">
+  <meta name="twitter:title" content="Install DitingAgent — HarmonyOS Performance Analysis Setup">
+  <meta name="twitter:description" content="Install DitingAgent with npx, register a host agent, run health checks, and enable 22 optional HarmonyOS device and build tools for build, sign, install, trace capture, and testcases.">
   <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
+  <meta name="keywords" content="Diting, DitingAgent, 谛听, 鸿蒙性能, 鸿蒙性能分析, 鸿蒙卡顿分析, 鸿蒙 Trace, 鸿蒙内存分析, HarmonyOS performance analysis, HarmonyOS Trace analysis, HarmonyOS performance tools">
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -33,22 +34,37 @@
       document.documentElement.classList.add("js");
       try {
         var queryLang = new URLSearchParams(location.search).get("lang");
-        var storedLang = localStorage.getItem("diting-lang");
+        var storedLang = localStorage.getItem("diting-lang-v2");
         if (queryLang === "en" || (!queryLang && storedLang === "en")) {
           document.documentElement.lang = "en";
         }
       } catch (error) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261125-8">
-  <link rel="stylesheet" href="assets/css/redesign.css?v=20261125-8">
-  <link rel="stylesheet" href="assets/css/theme.css?v=20261125-8">
-  <link rel="stylesheet" href="assets/css/chrome.css?v=20261125-8">
-  <link rel="stylesheet" href="assets/css/subpages.css?v=20261125-8">
-  <link rel="stylesheet" href="assets/css/clean.css?v=20261125-8">
-  <link rel="stylesheet" href="assets/css/polish.css?v=20261125-8">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/redesign.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/theme.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/chrome.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/subpages.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/clean.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/polish.css?v=20261215-1">
+  <script type="application/ld+json" id="structured-data">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Install DitingAgent — HarmonyOS Performance Analysis Setup",
+  "description": "Install DitingAgent with npx, register a host agent, run health checks, and enable device and build tools for HarmonyOS performance analysis.",
+  "url": "https://diting.work/install.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Diting",
+    "url": "https://diting.work/"
+  }
+}
+  </script>
 </head>
-<body data-page="install" data-title-zh="安装与宿主接入 — Diting" data-title-en="Install and host setup — Diting">
+<body data-page="install" data-title-zh="安装 DitingAgent — 鸿蒙性能分析环境配置" data-title-en="Install DitingAgent — HarmonyOS Performance Analysis Setup">
   <a class="skip-link" href="#main"><span class="lang-zh" lang="zh-CN">跳到主要内容</span><span class="lang-en" lang="en">Skip to content</span></a>
 
   <div class="utility-bar">
@@ -63,12 +79,12 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Diting — Home">
+      <a class="brand" href="/" aria-label="Diting — Home">
         <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="36" height="36">
         <span class="brand-text">Diting</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a class="nav-link" href="index.html"><span class="lang-zh" lang="zh-CN">概览</span><span class="lang-en" lang="en">Overview</span></a>
+        <a class="nav-link" href="/"><span class="lang-zh" lang="zh-CN">概览</span><span class="lang-en" lang="en">Overview</span></a>
         <a class="nav-link" href="method.html"><span class="lang-zh" lang="zh-CN">分析</span><span class="lang-en" lang="en">Analysis</span></a>
         <a class="nav-link" href="tools.html"><span class="lang-zh" lang="zh-CN">工具</span><span class="lang-en" lang="en">Tools</span></a>
         <a class="nav-link nav-link--mobile-install" href="install.html" aria-current="page"><span class="lang-zh" lang="zh-CN">安装</span><span class="lang-en" lang="en">Install</span></a>
@@ -283,7 +299,7 @@ npx diting-agents@latest mcp \
           <div class="footer-brand__logos">
             <img class="footer-squad-logo" src="assets/img/harmony-squad-logo-light.png?v=20261215" alt="鸿蒙突击队" width="320" height="160" loading="lazy">
             <span class="footer-brand__sep" aria-hidden="true"></span>
-            <a class="brand" href="index.html" aria-label="Diting — Home">
+            <a class="brand" href="/" aria-label="Diting — Home">
               <img class="brand-logo" src="assets/img/logo-mark.png?v=20261215" alt="" width="34" height="34">
               <span class="brand-text">Diting</span>
             </a>
@@ -296,7 +312,7 @@ npx diting-agents@latest mcp \
         <div class="footer-links">
           <div class="footer-col">
             <h3><span class="lang-zh" lang="zh-CN">产品</span><span class="lang-en" lang="en">Product</span></h3>
-            <a href="index.html"><span class="lang-zh" lang="zh-CN">概览</span><span class="lang-en" lang="en">Overview</span></a>
+            <a href="/"><span class="lang-zh" lang="zh-CN">概览</span><span class="lang-en" lang="en">Overview</span></a>
             <a href="method.html"><span class="lang-zh" lang="zh-CN">分析</span><span class="lang-en" lang="en">Analysis</span></a>
             <a href="tools.html"><span class="lang-zh" lang="zh-CN">工具</span><span class="lang-en" lang="en">Tools</span></a>
             <a href="install.html"><span class="lang-zh" lang="zh-CN">安装</span><span class="lang-en" lang="en">Install</span></a>
@@ -326,6 +342,7 @@ npx diting-agents@latest mcp \
         <span>© 2026 DitingAgent</span>
         <span class="footer-meta__note">HarmonyOS App Performance Analysis</span>
         <div class="footer-meta__links">
+          <a href="/zh/install.html" hreflang="zh-CN" lang="zh-CN">中文</a>
           <a href="#main"><span class="lang-zh" lang="zh-CN">回到顶部 ↑</span><span class="lang-en" lang="en">Back to top ↑</span></a>
           <a href="https://github.com/dt-hapo/dt-hapo.github.io" target="_blank" rel="noopener noreferrer">Source ↗</a>
         </div>
@@ -333,6 +350,6 @@ npx diting-agents@latest mcp \
     </div>
   </footer>
 
-  <script src="assets/js/site.js?v=20261111-1" defer></script>
+  <script src="assets/js/site.js?v=20261215-1" defer></script>
 </body>
 </html>
