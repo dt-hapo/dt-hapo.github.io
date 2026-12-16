@@ -2,7 +2,7 @@
 
 这是 DitingAgent 的官方网站源码与发布仓库。
 
-- 官方网站：[DitingAgent 鸿蒙性能分析](https://diting.work/)
+- 官方网站：[DitingAgent 鸿蒙与 AI 性能分析](https://diting.work/)
 - 中文站：[鸿蒙性能分析](https://diting.work/zh/)
 - Sitemap：<https://diting.work/sitemap.xml>
 - 文档：[分析流程](https://diting.work/method.html) · [工具能力](https://diting.work/tools.html) · [安装](https://diting.work/install.html)
