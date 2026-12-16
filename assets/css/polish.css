@@ -1319,3 +1319,132 @@ body[data-page="analysis"] .section--run {
   font-size: 0.88rem;
   line-height: 1.7;
 }
+
+/* --------------------------------------------------------------------------
+   Homepage composition pass.
+   Split the main sections into an editorial grid while keeping the video
+   as the single centered product-tour moment. The FAQ and tool index become
+   compact right-hand reading surfaces with a persistent left rail.
+   -------------------------------------------------------------------------- */
+
+body[data-page="index"] :is(#paths, #scenarios, #loop) .section-head--wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.65fr);
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  text-align: left;
+}
+
+body[data-page="index"] :is(#paths, #scenarios, #loop) .section-head--wide .section-title {
+  font-size: clamp(1.85rem, 2.4vw, 2.35rem);
+}
+
+body[data-page="index"] :is(#paths, #scenarios, #loop) .section-head--wide .section-intro {
+  max-width: 48ch;
+  margin: 0 0 0.25rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--line);
+  text-align: left;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+/* First and last sections get a slightly calmer heading scale; the video
+   remains the strongest section title on the page. */
+body[data-page="index"] :is(#faq, #tools) .section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
+  text-align: left;
+}
+
+body[data-page="index"] :is(#faq, #tools) .section-head .section-title {
+  font-size: clamp(1.8rem, 2.2vw, 2.25rem);
+}
+
+body[data-page="index"] :is(#faq, #tools) .section-head .section-intro {
+  max-width: 62ch;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+body[data-page="index"] #faq .faq-list,
+body[data-page="index"] #tools .tool-cap-list {
+  margin-top: 0;
+}
+
+@media (min-width: 1100px) {
+  body[data-page="index"] :is(#faq, #tools) > .container {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.28fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4.5vw, 4.5rem);
+    row-gap: 0;
+    align-items: start;
+  }
+
+  body[data-page="index"] :is(#faq, #tools) .section-head {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  body[data-page="index"] #faq .faq-list,
+  body[data-page="index"] #tools .tool-cap-list {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body[data-page="index"] #tools .section-foot {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 1099px) {
+  body[data-page="index"] :is(#paths, #scenarios, #loop) .section-head--wide {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    text-align: left;
+  }
+
+  body[data-page="index"] :is(#paths, #scenarios, #loop) .section-head--wide .section-intro {
+    max-width: 62ch;
+    margin-top: 0.85rem;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+}
+
+/* On short mobile rails the heading should not chase the scroll. */
+@media (max-width: 1099px) {
+  body[data-page="index"] :is(#faq, #tools) .section-head {
+    position: static;
+  }
+}
+
+/* Align editorial heads with the reference rails: the split treatment appears
+   with the rails at 1100px, while tablet widths stack title and margin note. */
+@media (max-width: 1099px) {
+  .section-head--wide {
+    display: block;
+  }
+
+  .section-head--wide .section-intro {
+    max-width: 66ch;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+}
