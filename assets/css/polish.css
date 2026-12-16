@@ -1448,3 +1448,218 @@ body[data-page="index"] #tools .tool-cap-list {
     text-align: left;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Redesign 2026: one continuous ink masthead, quieter precision surfaces,
+   and a single blue signal. The dark frame runs from navigation to footer;
+   light content is set on white and pale blue fields with flat cards.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --masthead: #06101f;
+  --card-radius: 16px;
+  --card-shadow: 0 10px 30px rgba(16, 40, 80, 0.055);
+}
+
+.site-header {
+  background: var(--masthead);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.26);
+}
+
+.site-header .brand-text {
+  color: #f7faff;
+}
+
+.site-header .brand-sub {
+  color: rgba(225, 236, 250, 0.58);
+}
+
+.site-header .nav-link {
+  color: rgba(225, 236, 250, 0.62);
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link[aria-current="page"] {
+  color: #fff;
+}
+
+.site-header .nav-link::after {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.site-header .lang-toggle {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.site-header .lang-btn {
+  color: rgba(233, 242, 255, 0.84);
+}
+
+.site-header .lang-btn + .lang-btn {
+  border-left-color: rgba(255, 255, 255, 0.2);
+}
+
+.site-header .lang-btn[aria-pressed="true"] {
+  background: #fff;
+  color: var(--masthead);
+}
+
+.site-header .lang-btn:hover:not([aria-pressed="true"]) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.site-header .nav-toggle {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.site-header .header-install {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: #fff;
+}
+
+.site-header .header-install:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--masthead);
+}
+
+.site-header .header-install[aria-current="page"] {
+  border-color: #fff;
+  background: #fff;
+  color: var(--masthead);
+}
+
+@media (max-width: 960px) {
+  .site-nav {
+    background: var(--masthead);
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .site-nav .nav-link {
+    color: rgba(231, 240, 252, 0.78);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .site-nav .nav-link[aria-current="page"] {
+    color: #fff;
+  }
+}
+
+/* Dark fields share one ink value, from the navigation through the closing frame. */
+.hero,
+body[data-page="analysis"] .page-hero,
+body[data-page="tools"] .page-hero,
+body[data-page="install"] .page-hero {
+  background: var(--masthead);
+}
+
+.site-footer {
+  background: var(--masthead);
+  color: #f3f7fd;
+}
+
+html[lang="en"] .hero-title,
+html[lang="zh-CN"] .hero-title {
+  font-size: clamp(2rem, 3.8vw, 3.8rem);
+  line-height: 1.04;
+}
+
+.hero-title__muted {
+  color: #9db7da;
+  font-weight: 560;
+}
+
+/* Precision surfaces: white, hairline borders, restrained radii, minimal lift. */
+.path-card,
+.scenario-item,
+.tool-cap-list,
+.auto-card,
+.report-figure {
+  border: 1px solid #dfe7f2;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.scenario-item,
+.scenario-item:nth-child(1),
+.scenario-item:nth-child(2),
+.scenario-item:nth-child(3),
+.scenario-item:nth-child(4) {
+  background: #fff;
+}
+
+.tool-cap-list {
+  border-radius: var(--card-radius);
+}
+
+.report-figure {
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.quick-install {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--card-radius);
+  box-shadow: 8px 8px 0 rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 720px) {
+  .quick-install {
+    box-shadow: none;
+  }
+}
+
+/* Hero annotation rail: product context above the headline and the four
+   evidence boundaries below the actions. */
+.hero-eyebrow {
+  margin: 0 0 1rem;
+  color: #9db7da;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.hero-scope {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 2rem 0 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(224, 236, 252, 0.72);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.hero-scope__num {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #7fb3ff;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+}
+
+.hero-scope__label {
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .hero-scope {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.9rem;
+  }
+}
+
+/* Keep the interior page titles one step below the home hero at every width. */
+html[lang="en"] .page-hero h1,
+html[lang="zh-CN"] .page-hero h1 {
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+}

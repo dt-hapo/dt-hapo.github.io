@@ -27,17 +27,17 @@
   <meta name="twitter:description" content="鸿蒙性能分析工具 DitingAgent（谛听/Diting）覆盖鸿蒙卡顿、冷启动、响应/完成时延、GC/IPC、堆内存与 native 内存分析，输出可追溯 Trace 报告。默认 49 个工具，开启设备后 71 个。">
   <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
   <meta name="keywords" content="鸿蒙性能, 鸿蒙性能分析, 鸿蒙性能优化, 鸿蒙卡顿分析, 鸿蒙冷启动分析, 鸿蒙内存分析, 鸿蒙 Trace, Diting, DitingAgent, 谛听, HarmonyOS 性能, HarmonyOS performance analysis">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#06101f">
   <link rel="preload" href="../assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     document.documentElement.classList.add("js");
   </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261216-1">
-  <link rel="stylesheet" href="../assets/css/redesign.css?v=20261216-1">
-  <link rel="stylesheet" href="../assets/css/theme.css?v=20261216-1">
-  <link rel="stylesheet" href="../assets/css/chrome.css?v=20261216-1">
-  <link rel="stylesheet" href="../assets/css/clean.css?v=20261216-1">
-  <link rel="stylesheet" href="../assets/css/polish.css?v=20261216-1">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261216-3">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=20261216-3">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=20261216-3">
+  <link rel="stylesheet" href="../assets/css/chrome.css?v=20261216-3">
+  <link rel="stylesheet" href="../assets/css/clean.css?v=20261216-3">
+  <link rel="stylesheet" href="../assets/css/polish.css?v=20261216-3">
   <script type="application/ld+json" id="structured-data">
 {
   "@context": "https://schema.org",
@@ -187,15 +187,6 @@
 <body data-page="index" data-title-zh="鸿蒙性能分析 — DitingAgent（谛听/Diting）Trace 取证" data-title-en="HarmonyOS Performance Analysis — DitingAgent (Diting)">
   <a class="skip-link" href="#main"><span class="lang-zh" lang="zh-CN">跳到主要内容</span><span class="lang-en" lang="en">Skip to content</span></a>
 
-  <div class="utility-bar">
-    <div class="container utility-bar__inner">
-      <span class="utility-bar__label">HarmonyOS App Performance Analysis</span>
-      <div class="utility-bar__links">
-        <a href="https://www.npmjs.com/package/diting-agents" target="_blank" rel="noopener noreferrer">npm ↗</a>
-        <a href="https://github.com/dt-hapo/dt-hapo.github.io" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </div>
-    </div>
-  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -232,9 +223,13 @@
 
         <div class="hero-grid">
           <div class="hero-copy">
+            <p class="hero-eyebrow">
+              <span class="lang-zh" lang="zh-CN">DitingAgent · 宿主 Agent MCP server</span>
+              <span class="lang-en" lang="en">DitingAgent · Host-agent MCP server</span>
+            </p>
             <h1 class="hero-title" id="hero-title">
-              <span class="lang-zh" lang="zh-CN">鸿蒙性能分析<br>从代码到可追溯报告</span>
-              <span class="lang-en" lang="en">End-to-end<br>HarmonyOS app<br>performance analysis</span>
+              <span class="lang-zh" lang="zh-CN">鸿蒙性能分析<br><span class="hero-title__muted">从代码到可追溯报告</span></span>
+              <span class="lang-en" lang="en"><span class="hero-title__muted">End-to-end</span><br>HarmonyOS app<br>performance analysis</span>
             </h1>
             <p class="hero-lede">
               <span class="lang-zh" lang="zh-CN">DitingAgent 把鸿蒙性能分析接成完整闭环：宿主 Agent 负责判断和决策，Diting 在设备上执行「改代码 → 构建 → 签名 → 安装 → 启动 → 抓 Trace → 分析」，并输出带证据的报告。</span>
@@ -250,6 +245,12 @@
                 <span aria-hidden="true">→</span>
               </a>
             </div>
+            <ul class="hero-scope" aria-label="Supported scenarios / 支持的场景">
+              <li><span class="hero-scope__num">01</span><span class="hero-scope__label"><span class="lang-zh" lang="zh-CN">冷启动</span><span class="lang-en" lang="en">Cold start</span></span></li>
+              <li><span class="hero-scope__num">02</span><span class="hero-scope__label"><span class="lang-zh" lang="zh-CN">响应时延</span><span class="lang-en" lang="en">Response latency</span></span></li>
+              <li><span class="hero-scope__num">03</span><span class="hero-scope__label"><span class="lang-zh" lang="zh-CN">完成时延</span><span class="lang-en" lang="en">Completion latency</span></span></li>
+              <li><span class="hero-scope__num">04</span><span class="hero-scope__label"><span class="lang-zh" lang="zh-CN">帧率与卡顿</span><span class="lang-en" lang="en">Frame jank</span></span></li>
+            </ul>
           </div>
 
           <aside class="quick-install" aria-labelledby="quick-install-title">
@@ -694,6 +695,6 @@ begin_analysis(
     </div>
   </footer>
 
-  <script src="../assets/js/site.js?v=20261216-1" defer></script>
+  <script src="../assets/js/site.js?v=20261216-3" defer></script>
 </body>
 </html>
