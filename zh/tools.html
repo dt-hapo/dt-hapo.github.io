@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DitingAgent 工具 — 71 个鸿蒙性能分析与 Trace 工具</title>
   <link rel="icon" href="../assets/img/favicon.png" type="image/png">
-  <meta name="description" content="查看 DitingAgent 的 71 个工具：49 个默认的 Trace 取证、GC/IPC、关键路径、源码归因、启动审计、堆与 native 内存工具，以及 22 个需开启的设备、构建、抓取与 testcase 工具。">
+  <meta name="description" content="查看 DitingAgent 的 71 个工具：49 个默认的 Trace 取证、GC/IPC、关键路径、源码归因、启动审计、堆与 native 内存工具，另有 22 个需开启的设备、构建、抓取与 testcase 工具，用于 AI 驱动的鸿蒙性能分析。">
   <link rel="canonical" href="https://diting.work/zh/tools.html">
   <link rel="alternate" hreflang="en" href="https://diting.work/tools.html">
   <link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/tools.html">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Diting">
   <meta property="og:title" content="DitingAgent 工具 — 71 个鸿蒙性能分析与 Trace 工具">
-  <meta property="og:description" content="查看 DitingAgent 的 71 个工具：49 个默认的 Trace 取证、GC/IPC、关键路径、源码归因、启动审计、堆与 native 内存工具，以及 22 个需开启的设备、构建、抓取与 testcase 工具。">
+  <meta property="og:description" content="查看 DitingAgent 的 71 个工具：49 个默认的 Trace 取证、GC/IPC、关键路径、源码归因、启动审计、堆与 native 内存工具，另有 22 个需开启的设备、构建、抓取与 testcase 工具，用于 AI 驱动的鸿蒙性能分析。">
   <meta property="og:url" content="https://diting.work/zh/tools.html">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
@@ -24,9 +24,9 @@
   <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DitingAgent 工具 — 71 个鸿蒙性能分析与 Trace 工具">
-  <meta name="twitter:description" content="查看 DitingAgent 的 71 个工具：49 个默认的 Trace 取证、GC/IPC、关键路径、源码归因、启动审计、堆与 native 内存工具，以及 22 个需开启的设备、构建、抓取与 testcase 工具。">
+  <meta name="twitter:description" content="查看 DitingAgent 的 71 个工具：49 个默认的 Trace 取证、GC/IPC、关键路径、源码归因、启动审计、堆与 native 内存工具，另有 22 个需开启的设备、构建、抓取与 testcase 工具，用于 AI 驱动的鸿蒙性能分析。">
   <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
-  <meta name="keywords" content="鸿蒙性能, 鸿蒙性能分析, 鸿蒙卡顿分析, 鸿蒙 Trace, 鸿蒙内存分析, Diting, DitingAgent, 谛听, HarmonyOS 性能, HarmonyOS performance analysis">
+  <meta name="keywords" content="鸿蒙性能, 鸿蒙性能分析, 鸿蒙性能优化, 鸿蒙性能调优, 鸿蒙性能测试, 鸿蒙性能分析工具, 鸿蒙性能工具, 鸿蒙卡顿, 鸿蒙卡顿分析, 鸿蒙掉帧, 鸿蒙掉帧分析, 鸿蒙帧率分析, 鸿蒙冷启动, 鸿蒙冷启动分析, 鸿蒙启动优化, 鸿蒙响应时延, 鸿蒙完成时延, 鸿蒙 Trace, 鸿蒙 Trace 分析, 鸿蒙内存分析, 鸿蒙内存泄漏, 鸿蒙堆内存, 鸿蒙 native 内存, 鸿蒙 GC, 鸿蒙 Binder, 鸿蒙 IPC, 鸿蒙关键路径, 鸿蒙源码归因, ArkTS, HTrace, perf.data, AI 性能分析, AI 性能分析工具, AI性能分析, AI 性能优化, AI 驱动的性能分析, AI 应用性能分析, AI Agent 性能分析, 鸿蒙 AI 性能分析, AI performance analysis, AI-assisted performance analysis, AI performance profiling, AI app performance, AI Agent performance, HarmonyOS, HarmonyOS 性能, HarmonyOS 性能分析, HarmonyOS performance analysis, 谛听, Diting, DitingAgent, MCP server, 宿主 Agent">
   <meta name="theme-color" content="#06101f">
   <link rel="preload" href="../assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -44,14 +44,37 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "DitingAgent 工具 — 71 个鸿蒙性能分析与 Trace 工具",
-  "description": "DitingAgent 提供 49 个默认工具和 71 个设备工具，用于鸿蒙性能取证、GC/IPC、源码归因、内存分析、构建与抓取。",
+  "description": "查看 DitingAgent 的 71 个工具：49 个默认的 Trace 取证、GC/IPC、关键路径、源码归因、启动审计、堆与 native 内存工具，另有 22 个需开启的设备、构建、抓取与 testcase 工具，用于 AI 驱动的鸿蒙性能分析。",
   "url": "https://diting.work/zh/tools.html",
   "inLanguage": "zh-CN",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Diting",
     "url": "https://diting.work/"
-  }
+  },
+  "keywords": [
+    "鸿蒙性能分析",
+    "AI 性能分析",
+    "AI 驱动的性能分析",
+    "鸿蒙性能测试",
+    "鸿蒙性能优化",
+    "鸿蒙卡顿分析",
+    "鸿蒙掉帧分析",
+    "鸿蒙冷启动分析",
+    "鸿蒙内存分析",
+    "鸿蒙内存泄漏",
+    "鸿蒙 Trace 分析",
+    "HTrace",
+    "perf.data",
+    "GC",
+    "Binder IPC",
+    "关键路径",
+    "MCP server",
+    "宿主 Agent",
+    "DitingAgent",
+    "Diting",
+    "谛听"
+  ]
 }
   </script>
 </head>
@@ -529,8 +552,8 @@ npx diting-agents@latest mcp \
             </a>
           </div>
           <p class="footer-desc">
-            <span class="lang-zh" lang="zh-CN">HarmonyOS 应用性能分析。从改代码、构建、签名、安装到 Trace 取证，输出可追溯的报告。</span>
-            <span class="lang-en" lang="en">HarmonyOS app performance analysis. From code change, build, sign, and install to trace evidence and a traceable report.</span>
+            <span class="lang-zh" lang="zh-CN">AI 驱动的鸿蒙性能分析。从改代码、构建、签名、安装到 Trace 取证，输出可追溯报告。</span>
+            <span class="lang-en" lang="en">AI-assisted HarmonyOS performance analysis. From code change, build, sign, and install to trace evidence and a traceable report.</span>
           </p>
         </div>
         <div class="footer-links">

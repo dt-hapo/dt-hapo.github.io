@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>鸿蒙性能分析 — DitingAgent（谛听/Diting）Trace 取证</title>
+  <title>鸿蒙性能分析与 AI 性能分析 — DitingAgent（谛听/Diting）</title>
   <link rel="icon" href="../assets/img/favicon.png" type="image/png">
-  <meta name="description" content="鸿蒙性能分析工具 DitingAgent（谛听/Diting）覆盖鸿蒙卡顿、冷启动、响应/完成时延、GC/IPC、堆内存与 native 内存分析，输出可追溯 Trace 报告。默认 49 个工具，开启设备后 71 个。">
+  <meta name="description" content="鸿蒙性能分析与 AI 性能分析工具 DitingAgent（谛听/Diting）：AI 驱动的鸿蒙应用性能分析，覆盖卡顿与掉帧、冷启动、响应/完成时延、内存泄漏、GC/Binder IPC、Trace 取证，输出可追溯 HTML 报告。默认 49 个工具，设备工具开启后 71 个。">
   <link rel="canonical" href="https://diting.work/zh/">
   <link rel="alternate" hreflang="en" href="https://diting.work/">
   <link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/">
   <link rel="alternate" hreflang="x-default" href="https://diting.work/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Diting">
-  <meta property="og:title" content="鸿蒙性能分析 — DitingAgent（谛听/Diting）Trace 取证">
-  <meta property="og:description" content="鸿蒙性能分析工具 DitingAgent（谛听/Diting）覆盖鸿蒙卡顿、冷启动、响应/完成时延、GC/IPC、堆内存与 native 内存分析，输出可追溯 Trace 报告。默认 49 个工具，开启设备后 71 个。">
+  <meta property="og:title" content="鸿蒙性能分析与 AI 性能分析 — DitingAgent（谛听/Diting）">
+  <meta property="og:description" content="鸿蒙性能分析与 AI 性能分析工具 DitingAgent（谛听/Diting）：AI 驱动的鸿蒙应用性能分析，覆盖卡顿与掉帧、冷启动、响应/完成时延、内存泄漏、GC/Binder IPC、Trace 取证，输出可追溯 HTML 报告。默认 49 个工具，设备工具开启后 71 个。">
   <meta property="og:url" content="https://diting.work/zh/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
@@ -23,10 +23,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="鸿蒙性能分析 — DitingAgent（谛听/Diting）Trace 取证">
-  <meta name="twitter:description" content="鸿蒙性能分析工具 DitingAgent（谛听/Diting）覆盖鸿蒙卡顿、冷启动、响应/完成时延、GC/IPC、堆内存与 native 内存分析，输出可追溯 Trace 报告。默认 49 个工具，开启设备后 71 个。">
+  <meta name="twitter:title" content="鸿蒙性能分析与 AI 性能分析 — DitingAgent（谛听/Diting）">
+  <meta name="twitter:description" content="鸿蒙性能分析与 AI 性能分析工具 DitingAgent（谛听/Diting）：AI 驱动的鸿蒙应用性能分析，覆盖卡顿与掉帧、冷启动、响应/完成时延、内存泄漏、GC/Binder IPC、Trace 取证，输出可追溯 HTML 报告。默认 49 个工具，设备工具开启后 71 个。">
   <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
-  <meta name="keywords" content="鸿蒙性能, 鸿蒙性能分析, 鸿蒙性能优化, 鸿蒙卡顿分析, 鸿蒙冷启动分析, 鸿蒙内存分析, 鸿蒙 Trace, Diting, DitingAgent, 谛听, HarmonyOS 性能, HarmonyOS performance analysis">
+  <meta name="keywords" content="鸿蒙性能, 鸿蒙性能分析, 鸿蒙性能优化, 鸿蒙性能调优, 鸿蒙性能测试, 鸿蒙性能分析工具, 鸿蒙性能工具, 鸿蒙卡顿, 鸿蒙卡顿分析, 鸿蒙掉帧, 鸿蒙掉帧分析, 鸿蒙帧率分析, 鸿蒙冷启动, 鸿蒙冷启动分析, 鸿蒙启动优化, 鸿蒙响应时延, 鸿蒙完成时延, 鸿蒙 Trace, 鸿蒙 Trace 分析, 鸿蒙内存分析, 鸿蒙内存泄漏, 鸿蒙堆内存, 鸿蒙 native 内存, 鸿蒙 GC, 鸿蒙 Binder, 鸿蒙 IPC, 鸿蒙关键路径, 鸿蒙源码归因, ArkTS, HTrace, perf.data, AI 性能分析, AI 性能分析工具, AI性能分析, AI 性能优化, AI 驱动的性能分析, AI 应用性能分析, AI Agent 性能分析, 鸿蒙 AI 性能分析, AI performance analysis, AI-assisted performance analysis, AI performance profiling, AI app performance, AI Agent performance, HarmonyOS, HarmonyOS 性能, HarmonyOS 性能分析, HarmonyOS performance analysis, 谛听, Diting, DitingAgent, MCP server, 宿主 Agent">
   <meta name="theme-color" content="#06101f">
   <link rel="preload" href="../assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -87,14 +87,15 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "HarmonyOS",
       "url": "https://diting.work/",
-      "description": "DitingAgent 是鸿蒙性能分析 MCP server，负责 Trace 转换、有界取证、确定性校验和可追溯 HTML 报告。",
+      "description": "DitingAgent 是 AI 驱动的鸿蒙性能分析 MCP server，负责 Trace 转换、有界取证、确定性校验和可追溯 HTML 报告。",
       "featureList": [
         "冷启动分析",
         "响应与完成时延",
         "帧率与卡顿",
         "GC 与 Binder/IPC 取证",
         "堆内存与 native 内存分析",
-        "构建、签名、安装与 Trace 抓取"
+        "构建、签名、安装与 Trace 抓取",
+        "AI 性能分析"
       ],
       "sameAs": [
         "https://github.com/dt-hapo/dt-hapo.github.io",
@@ -105,7 +106,31 @@
       ],
       "publisher": {
         "@id": "https://diting.work/#organization"
-      }
+      },
+      "keywords": [
+        "鸿蒙性能分析",
+        "AI 性能分析",
+        "AI 驱动的性能分析",
+        "鸿蒙性能测试",
+        "鸿蒙性能优化",
+        "鸿蒙卡顿分析",
+        "鸿蒙掉帧分析",
+        "鸿蒙冷启动分析",
+        "鸿蒙内存分析",
+        "鸿蒙内存泄漏",
+        "鸿蒙 Trace 分析",
+        "HTrace",
+        "perf.data",
+        "GC",
+        "Binder IPC",
+        "关键路径",
+        "MCP server",
+        "宿主 Agent",
+        "DitingAgent",
+        "Diting",
+        "谛听"
+      ],
+      "applicationSubCategory": "AI 驱动的性能分析"
     },
     {
       "@type": "VideoObject",
@@ -127,7 +152,7 @@
           "name": "DitingAgent 是什么？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "DitingAgent（Diting / 谛听）是面向鸿蒙应用的性能分析 MCP server。它不内置模型：宿主 Agent 负责判断，DitingAgent 负责 Trace 转换、有界取证、证据校验和生成可追溯的 HTML 报告。"
+            "text": "DitingAgent（Diting / 谛听）是 AI 驱动的鸿蒙性能分析 MCP server。它不内置模型：宿主 Agent 负责判断，DitingAgent 负责 Trace 转换、有界取证、证据校验和生成可追溯的 HTML 报告。"
           }
         },
         {
@@ -156,7 +181,7 @@
         },
         {
           "@type": "Question",
-          "name": "DitingAgent 如何分析鸿蒙卡顿？",
+          "name": "DitingAgent 如何分析鸿蒙卡顿与掉帧？",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "先确定交互或时间边界，按刷新率推导帧预算，定位慢帧和掉帧，再关联应用与渲染线程、GC/IPC、调度、Perf 样本和关键路径；缺少的证据会标记为不可用，而不是猜测。"
@@ -177,6 +202,54 @@
             "@type": "Answer",
             "text": "卡顿可能来自应用逻辑、渲染、GC、Binder/IPC、CPU 争用或内存。基于 Trace 的分析固定问题边界，输出证据和未知项，让鸿蒙性能优化针对关键路径，而不是猜测。"
           }
+        },
+        {
+          "@type": "Question",
+          "name": "鸿蒙性能测试和性能分析有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "性能测试回答“是否达标、是否退化”，性能分析回答“为什么慢、慢在哪条路径”。DitingAgent 可以生成和运行 testcase、抓取 Trace，再用确定性取证检查边界、线程、调度、渲染、GC/IPC 和内存证据。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持鸿蒙内存泄漏分析吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持基于证据的内存增长与泄漏分析：对比操作前后的 Ark heap snapshot，查看 dominator retained 增长、native 分配/释放栈和进程 PSS；结论会区分增长、泄漏与仍未解释的 unknown。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DitingAgent 是 AI 性能分析工具吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "是。DitingAgent 是 AI 驱动的鸿蒙性能分析工具：宿主 Agent 通过 MCP 提供模型、推理循环和工具选择，DitingAgent 负责确定性的 Trace 转换、有界取证、校验和报告；它不内置模型，也不要求自己的模型 API Key。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持 AI 应用的性能分析吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持。DitingAgent 分析 HarmonyOS 应用的 Trace、调度、帧、GC/IPC 和内存证据；AI 应用的加载、推理、渲染等阶段只要出现在 Trace 中，就能用同一套工具检查。它不会推断 Trace 中不存在的模型内部指标。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持 HTrace 和 perf.data 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持。DitingAgent 可以打开 HTrace，也可以通过 perf-data provider 读取 perf.data；转换后的会话复用同一套 Evidence 和校验流程。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "有可视化报告和证据导出吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每次分析生成自包含报告，并保留 findings、evidence、unknowns、validation 和 run 元数据；Evidence bundle 可以导出、校验和比较，会话也支持通过 handoff 恢复。"
+          }
         }
       ]
     }
@@ -184,7 +257,7 @@
 }
   </script>
 </head>
-<body data-page="index" data-title-zh="鸿蒙性能分析 — DitingAgent（谛听/Diting）Trace 取证" data-title-en="HarmonyOS Performance Analysis — DitingAgent (Diting)">
+<body data-page="index" data-title-zh="鸿蒙性能分析与 AI 性能分析 — DitingAgent（谛听/Diting）" data-title-en="HarmonyOS &amp; AI Performance Analysis — DitingAgent (Diting)">
   <a class="skip-link" href="#main"><span class="lang-zh" lang="zh-CN">跳到主要内容</span><span class="lang-en" lang="en">Skip to content</span></a>
 
 
@@ -224,16 +297,16 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="hero-eyebrow">
-              <span class="lang-zh" lang="zh-CN">DitingAgent · 宿主 Agent MCP server</span>
-              <span class="lang-en" lang="en">DitingAgent · Host-agent MCP server</span>
+              <span class="lang-zh" lang="zh-CN">DitingAgent · AI 驱动的鸿蒙性能分析 MCP</span>
+              <span class="lang-en" lang="en">DitingAgent · AI-assisted HarmonyOS performance analysis MCP</span>
             </p>
             <h1 class="hero-title" id="hero-title">
               <span class="lang-zh" lang="zh-CN">鸿蒙性能分析<br><span class="hero-title__muted">从代码到可追溯报告</span></span>
               <span class="lang-en" lang="en"><span class="hero-title__muted">End-to-end</span><br>HarmonyOS app<br>performance analysis</span>
             </h1>
             <p class="hero-lede">
-              <span class="lang-zh" lang="zh-CN">DitingAgent 把鸿蒙性能分析接成完整闭环：宿主 Agent 负责判断和决策，Diting 在设备上执行「改代码 → 构建 → 签名 → 安装 → 启动 → 抓 Trace → 分析」，并输出带证据的报告。</span>
-              <span class="lang-en" lang="en">DitingAgent turns HarmonyOS performance analysis into a full loop: edit code → build → sign → install → launch → capture a trace → analyze. The host agent decides; Diting executes on-device and returns an evidence-backed report.</span>
+              <span class="lang-zh" lang="zh-CN">DitingAgent 把鸿蒙性能分析接成 AI 辅助的完整闭环：宿主 Agent 负责判断和决策，Diting 在设备上执行「改代码 → 构建 → 签名 → 安装 → 启动 → 抓 Trace → 分析」，并输出带证据的报告。</span>
+              <span class="lang-en" lang="en">DitingAgent turns HarmonyOS performance analysis into an AI-assisted full loop: edit code → build → sign → install → launch → capture a trace → analyze. The host agent decides; Diting executes on-device and returns an evidence-backed report.</span>
             </p>
             <div class="actions">
               <a class="btn btn--primary" href="install.html">
@@ -516,14 +589,14 @@ begin_analysis(
         <div class="section-head section-head--wide">
           <h2 class="section-title" id="faq-title"><span class="lang-zh" lang="zh-CN">常见问题</span><span class="lang-en" lang="en">Frequently asked questions</span></h2>
           <p class="section-intro">
-            <span class="lang-zh" lang="zh-CN">关于 DitingAgent 的定位、鸿蒙性能分析范围、宿主 Agent 分工和开始方式。</span>
-            <span class="lang-en" lang="en">What DitingAgent is, which HarmonyOS performance problems it covers, how it shares work with the host agent, and how to start.</span>
+            <span class="lang-zh" lang="zh-CN">关于 DitingAgent 的定位、AI 性能分析范围、宿主 Agent 分工和开始方式。</span>
+            <span class="lang-en" lang="en">What DitingAgent is, how AI performance analysis works, which HarmonyOS performance problems it covers, and how to start.</span>
           </p>
         </div>
         <div class="faq-list">
           <details>
             <summary><span class="lang-zh" lang="zh-CN">DitingAgent 是什么？</span><span class="lang-en" lang="en">What is DitingAgent?</span></summary>
-            <p><span class="lang-zh" lang="zh-CN">DitingAgent（Diting / 谛听）是面向鸿蒙应用的性能分析 MCP server。它不内置模型：宿主 Agent 负责判断，DitingAgent 负责 Trace 转换、有界取证、证据校验和生成可追溯的 HTML 报告。</span><span class="lang-en" lang="en">DitingAgent (Diting, 谛听) is a HarmonyOS performance analysis MCP server. It does not run its own model: the host agent makes decisions, while DitingAgent converts traces, exposes bounded evidence tools, validates analysis drafts, and renders evidence-backed HTML reports.</span></p>
+            <p><span class="lang-zh" lang="zh-CN">DitingAgent（Diting / 谛听）是 AI 驱动的鸿蒙性能分析 MCP server。它不内置模型：宿主 Agent 负责判断，DitingAgent 负责 Trace 转换、有界取证、证据校验和生成可追溯的 HTML 报告。</span><span class="lang-en" lang="en">DitingAgent (Diting, 谛听) is an AI-assisted HarmonyOS performance analysis MCP server. It does not run its own model: the host agent makes decisions, while DitingAgent converts traces, exposes bounded evidence tools, validates analysis drafts, and renders evidence-backed HTML reports.</span></p>
           </details>
           <details>
             <summary><span class="lang-zh" lang="zh-CN">它能分析哪些鸿蒙性能问题？</span><span class="lang-en" lang="en">Which HarmonyOS performance problems does it cover?</span></summary>
@@ -538,7 +611,7 @@ begin_analysis(
             <p><span class="lang-zh" lang="zh-CN">运行 <code>npx diting-agents@latest setup</code> 注册宿主 Agent，再按安装页完成 doctor 和设备配置。设备、构建与抓取工具需要 <code>--enable-device</code>；已有 HTrace 无需设备即可分析。</span><span class="lang-en" lang="en">Run <code>npx diting-agents@latest setup</code> to register a host agent, then follow the install page for doctor and device setup. Device, build, and capture tools require <code>--enable-device</code>; an existing HTrace can be analyzed without device access.</span></p>
           </details>
           <details>
-            <summary><span class="lang-zh" lang="zh-CN">DitingAgent 如何分析鸿蒙卡顿？</span><span class="lang-en" lang="en">How does DitingAgent analyze HarmonyOS jank?</span></summary>
+            <summary><span class="lang-zh" lang="zh-CN">DitingAgent 如何分析鸿蒙卡顿与掉帧？</span><span class="lang-en" lang="en">How does DitingAgent analyze HarmonyOS jank and dropped frames?</span></summary>
             <p><span class="lang-zh" lang="zh-CN">先确定交互或时间边界，按刷新率推导帧预算，定位慢帧和掉帧，再关联应用与渲染线程、GC/IPC、调度、Perf 样本和关键路径；缺少的证据会标记为不可用，而不是猜测。</span><span class="lang-en" lang="en">It bounds the interaction or time interval, derives the frame budget from the refresh rate, isolates slow and dropped frames, then correlates app and rendering work, GC/IPC, scheduling, Perf samples, and the critical path. Unavailable evidence is reported as unavailable rather than guessed.</span></p>
           </details>
           <details>
@@ -549,6 +622,31 @@ begin_analysis(
             <summary><span class="lang-zh" lang="zh-CN">鸿蒙性能优化前，为什么先做 Trace 分析？</span><span class="lang-en" lang="en">Why analyze a trace before HarmonyOS performance optimization?</span></summary>
             <p><span class="lang-zh" lang="zh-CN">卡顿可能来自应用逻辑、渲染、GC、Binder/IPC、CPU 争用或内存。基于 Trace 的分析固定问题边界，输出证据和未知项，让鸿蒙性能优化针对关键路径，而不是猜测。</span><span class="lang-en" lang="en">Perceived lag can come from app logic, rendering, GC, Binder/IPC, CPU contention, or memory. A trace-backed analysis fixes the boundary and returns evidence plus unknowns, so optimization targets the critical path instead of a guess.</span></p>
           </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">鸿蒙性能测试和性能分析有什么区别？</span><span class="lang-en" lang="en">What is the difference between HarmonyOS performance testing and analysis?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">性能测试回答“是否达标、是否退化”，性能分析回答“为什么慢、慢在哪条路径”。DitingAgent 可以生成和运行 testcase、抓取 Trace，再用确定性取证检查边界、线程、调度、渲染、GC/IPC 和内存证据。</span><span class="lang-en" lang="en">Performance testing answers whether a result meets a target or regressed; performance analysis explains why and where. DitingAgent can generate and run testcases, capture traces, and deterministically inspect boundaries, threads, scheduling, rendering, GC/IPC, and memory evidence.</span></p>
+          </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">支持鸿蒙内存泄漏分析吗？</span><span class="lang-en" lang="en">Can DitingAgent analyze HarmonyOS memory leaks?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">支持基于证据的内存增长与泄漏分析：对比操作前后的 Ark heap snapshot，查看 dominator retained 增长、native 分配/释放栈和进程 PSS；结论会区分增长、泄漏与仍未解释的 unknown。</span><span class="lang-en" lang="en">It supports evidence-based growth and leak analysis: compare Ark heap snapshots before and after an operation, inspect dominator retained growth, native alloc/free stacks, and process PSS. Findings distinguish growth, leaks, and unknowns that remain unexplained.</span></p>
+          </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">DitingAgent 是 AI 性能分析工具吗？</span><span class="lang-en" lang="en">Is DitingAgent an AI performance analysis tool?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">是。DitingAgent 是 AI 驱动的鸿蒙性能分析工具：宿主 Agent 通过 MCP 提供模型、推理循环和工具选择，DitingAgent 负责确定性的 Trace 转换、有界取证、校验和报告；它不内置模型，也不要求自己的模型 API Key。</span><span class="lang-en" lang="en">Yes. DitingAgent is an AI-assisted HarmonyOS performance analysis tool: a host agent connects over MCP and supplies the model, reasoning loop, and tool choices, while DitingAgent provides deterministic trace conversion, bounded evidence, validation, and reports. It does not embed a model or require its own model API key.</span></p>
+          </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">支持 AI 应用的性能分析吗？</span><span class="lang-en" lang="en">Does it analyze the performance of AI apps?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">支持。DitingAgent 分析 HarmonyOS 应用的 Trace、调度、帧、GC/IPC 和内存证据；AI 应用的加载、推理、渲染等阶段只要出现在 Trace 中，就能用同一套工具检查。它不会推断 Trace 中不存在的模型内部指标。</span><span class="lang-en" lang="en">Yes. DitingAgent analyzes trace, scheduling, frame, GC/IPC, and memory evidence for HarmonyOS apps. AI app stages such as loading, inference, and rendering can be inspected with the same tools when they appear in the trace; it does not infer model-internal metrics that are absent from the trace.</span></p>
+          </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">支持 HTrace 和 perf.data 吗？</span><span class="lang-en" lang="en">Does DitingAgent support HTrace and perf.data?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">支持。DitingAgent 可以打开 HTrace，也可以通过 perf-data provider 读取 perf.data；转换后的会话复用同一套 Evidence 和校验流程。</span><span class="lang-en" lang="en">Yes. DitingAgent can open HTrace captures and read perf.data through the perf-data provider; the converted session reuses the same Evidence and validation workflow.</span></p>
+          </details>
+          <details>
+            <summary><span class="lang-zh" lang="zh-CN">有可视化报告和证据导出吗？</span><span class="lang-en" lang="en">Does DitingAgent provide reports and evidence export?</span></summary>
+            <p><span class="lang-zh" lang="zh-CN">每次分析生成自包含报告，并保留 findings、evidence、unknowns、validation 和 run 元数据；Evidence bundle 可以导出、校验和比较，会话也支持通过 handoff 恢复。</span><span class="lang-en" lang="en">Each analysis renders a self-contained report and keeps findings, evidence, unknowns, validation, and run metadata alongside it; Evidence bundles can be exported, validated, and compared, and sessions can resume through handoff.</span></p>
+          </details>
+
         </div>
       </div>
     </section>
@@ -650,8 +748,8 @@ begin_analysis(
             </a>
           </div>
           <p class="footer-desc">
-            <span class="lang-zh" lang="zh-CN">HarmonyOS 应用性能分析。从改代码、构建、签名、安装到 Trace 取证，输出可追溯的报告。</span>
-            <span class="lang-en" lang="en">HarmonyOS app performance analysis. From code change, build, sign, and install to trace evidence and a traceable report.</span>
+            <span class="lang-zh" lang="zh-CN">AI 驱动的鸿蒙性能分析。从改代码、构建、签名、安装到 Trace 取证，输出可追溯报告。</span>
+            <span class="lang-en" lang="en">AI-assisted HarmonyOS performance analysis. From code change, build, sign, and install to trace evidence and a traceable report.</span>
           </p>
         </div>
         <div class="footer-links">

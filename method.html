@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DitingAgent Analysis Workflow — HarmonyOS Trace Troubleshooting</title>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
-  <meta name="description" content="How DitingAgent runs from code change to evidence-backed report: build, sign, install, trace capture, four latency and jank scenarios, GC/IPC, critical path, source attribution, and heap and native memory analysis.">
+  <meta name="description" content="How DitingAgent runs AI-assisted HarmonyOS performance analysis from code change to evidence-backed report: build, sign, install, trace capture, four latency and jank scenarios, GC/IPC, critical path, source attribution, and heap and native memory analysis.">
   <link rel="canonical" href="https://diting.work/method.html">
   <link rel="alternate" hreflang="en" href="https://diting.work/method.html">
   <link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/method.html">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Diting">
   <meta property="og:title" content="DitingAgent Analysis Workflow — HarmonyOS Trace Troubleshooting">
-  <meta property="og:description" content="How DitingAgent runs from code change to evidence-backed report: build, sign, install, trace capture, four latency and jank scenarios, GC/IPC, critical path, source attribution, and heap and native memory analysis.">
+  <meta property="og:description" content="How DitingAgent runs AI-assisted HarmonyOS performance analysis from code change to evidence-backed report: build, sign, install, trace capture, four latency and jank scenarios, GC/IPC, critical path, source attribution, and heap and native memory analysis.">
   <meta property="og:url" content="https://diting.work/method.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
@@ -24,9 +24,9 @@
   <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DitingAgent Analysis Workflow — HarmonyOS Trace Troubleshooting">
-  <meta name="twitter:description" content="How DitingAgent runs from code change to evidence-backed report: build, sign, install, trace capture, four latency and jank scenarios, GC/IPC, critical path, source attribution, and heap and native memory analysis.">
+  <meta name="twitter:description" content="How DitingAgent runs AI-assisted HarmonyOS performance analysis from code change to evidence-backed report: build, sign, install, trace capture, four latency and jank scenarios, GC/IPC, critical path, source attribution, and heap and native memory analysis.">
   <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
-  <meta name="keywords" content="Diting, DitingAgent, 谛听, 鸿蒙性能, 鸿蒙性能分析, 鸿蒙卡顿分析, 鸿蒙 Trace, 鸿蒙内存分析, HarmonyOS performance analysis, HarmonyOS Trace analysis, HarmonyOS performance tools">
+  <meta name="keywords" content="Diting, DitingAgent, 谛听, 鸿蒙性能, 鸿蒙性能分析, 鸿蒙性能优化, 鸿蒙性能测试, 鸿蒙卡顿分析, 鸿蒙掉帧, 鸿蒙内存泄漏, 鸿蒙 Trace, HarmonyOS, HarmonyOS performance, HarmonyOS performance analysis, HarmonyOS performance testing, HarmonyOS performance optimization, HarmonyOS performance tools, HarmonyOS jank, HarmonyOS dropped frames, HarmonyOS frame rate, HarmonyOS cold start, HarmonyOS memory analysis, HarmonyOS memory leak, HarmonyOS Trace, HarmonyOS Trace analysis, HarmonyOS GC, HarmonyOS Binder, HarmonyOS IPC, HarmonyOS critical path, ArkTS, native memory, HTrace, perf.data, AI performance analysis, AI-assisted performance analysis, AI performance profiling, AI app performance, AI Agent performance, HarmonyOS AI performance analysis, MCP server, host agent, Claude Code, Codex, DeepSeek Harness">
   <meta name="theme-color" content="#06101f">
   <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -53,14 +53,37 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "DitingAgent Analysis Workflow — HarmonyOS Trace Troubleshooting",
-  "description": "How DitingAgent runs from code change to evidence-backed report, including trace capture, four latency and jank scenarios, GC/IPC, critical path, source attribution, and memory analysis.",
+  "description": "How DitingAgent runs AI-assisted HarmonyOS performance analysis from code change to evidence-backed report: build, sign, install, trace capture, four latency and jank scenarios, GC/IPC, critical path, source attribution, and heap and native memory analysis.",
   "url": "https://diting.work/method.html",
   "inLanguage": "en",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Diting",
     "url": "https://diting.work/"
-  }
+  },
+  "keywords": [
+    "HarmonyOS performance analysis",
+    "AI performance analysis",
+    "AI-assisted performance analysis",
+    "HarmonyOS performance testing",
+    "HarmonyOS performance optimization",
+    "HarmonyOS jank analysis",
+    "HarmonyOS dropped frames",
+    "HarmonyOS cold start analysis",
+    "HarmonyOS memory analysis",
+    "HarmonyOS memory leak",
+    "HarmonyOS Trace analysis",
+    "HTrace",
+    "perf.data",
+    "GC",
+    "Binder IPC",
+    "critical path",
+    "MCP server",
+    "host agent",
+    "DitingAgent",
+    "Diting",
+    "谛听"
+  ]
 }
   </script>
 </head>
@@ -766,8 +789,8 @@ begin_analysis(
             </a>
           </div>
           <p class="footer-desc">
-            <span class="lang-zh" lang="zh-CN">HarmonyOS 应用性能分析。从改代码、构建、签名、安装到 Trace 取证，输出可追溯的报告。</span>
-            <span class="lang-en" lang="en">HarmonyOS app performance analysis. From code change, build, sign, and install to trace evidence and a traceable report.</span>
+            <span class="lang-zh" lang="zh-CN">AI 驱动的鸿蒙性能分析。从改代码、构建、签名、安装到 Trace 取证，输出可追溯报告。</span>
+            <span class="lang-en" lang="en">AI-assisted HarmonyOS performance analysis. From code change, build, sign, and install to trace evidence and a traceable report.</span>
           </p>
         </div>
         <div class="footer-links">
