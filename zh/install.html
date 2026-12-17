@@ -26,19 +26,19 @@
   <meta name="twitter:title" content="安装 DitingAgent — 鸿蒙性能分析环境配置">
   <meta name="twitter:description" content="使用 npx 或 GitHub Release 离线包安装 DitingAgent，注册宿主 Agent，运行健康检查；支持 AI 驱动的鸿蒙性能分析，并按需开启 22 个鸿蒙设备与构建工具，用于构建、签名、安装、Trace 抓取和 testcase。">
   <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
-  <meta name="keywords" content="鸿蒙性能, 鸿蒙性能分析, 鸿蒙性能优化, 鸿蒙性能调优, 鸿蒙性能测试, 鸿蒙性能分析工具, 鸿蒙性能工具, 鸿蒙卡顿, 鸿蒙卡顿分析, 鸿蒙掉帧, 鸿蒙掉帧分析, 鸿蒙帧率分析, 鸿蒙冷启动, 鸿蒙冷启动分析, 鸿蒙启动优化, 鸿蒙响应时延, 鸿蒙完成时延, 鸿蒙 Trace, 鸿蒙 Trace 分析, 鸿蒙内存分析, 鸿蒙内存泄漏, 鸿蒙堆内存, 鸿蒙 native 内存, 鸿蒙 GC, 鸿蒙 Binder, 鸿蒙 IPC, 鸿蒙关键路径, 鸿蒙源码归因, ArkTS, HTrace, perf.data, AI 性能分析, AI 性能分析工具, AI性能分析, AI 性能优化, AI 驱动的性能分析, AI 应用性能分析, AI Agent 性能分析, 鸿蒙 AI 性能分析, AI performance analysis, AI-assisted performance analysis, AI performance profiling, AI app performance, AI Agent performance, HarmonyOS, HarmonyOS 性能, HarmonyOS 性能分析, HarmonyOS performance analysis, 谛听, Diting, DitingAgent, MCP server, 宿主 Agent, offline install, offline package, air-gapped install, Git LFS, 离线安装, 离线包">
+  <meta name="keywords" content="鸿蒙性能, 鸿蒙性能分析, 鸿蒙性能优化, 鸿蒙性能调优, 鸿蒙性能测试, 鸿蒙性能分析工具, 鸿蒙性能工具, 鸿蒙卡顿, 鸿蒙卡顿分析, 鸿蒙掉帧, 鸿蒙掉帧分析, 鸿蒙帧率分析, 鸿蒙冷启动, 鸿蒙冷启动分析, 鸿蒙启动优化, 鸿蒙响应时延, 鸿蒙完成时延, 鸿蒙 Trace, 鸿蒙 Trace 分析, 鸿蒙内存分析, 鸿蒙内存泄漏, 鸿蒙堆内存, 鸿蒙 native 内存, 鸿蒙 GC, 鸿蒙 Binder, 鸿蒙 IPC, 鸿蒙关键路径, 鸿蒙源码归因, ArkTS, HTrace, perf.data, AI 性能分析, AI 性能分析工具, AI性能分析, AI 性能优化, AI 驱动的性能分析, AI 应用性能分析, AI Agent 性能分析, 鸿蒙 AI 性能分析, AI performance analysis, AI-assisted performance analysis, AI performance profiling, AI app performance, AI Agent performance, HarmonyOS, HarmonyOS 性能, HarmonyOS 性能分析, HarmonyOS performance analysis, 谛听, Diting, DitingAgent, MCP server, 宿主 Agent, offline install, offline package, air-gapped install, Git LFS, 离线安装, 离线包, offline install prompt, 离线安装提示词">
   <meta name="theme-color" content="#06101f">
   <link rel="preload" href="../assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     document.documentElement.classList.add("js");
   </script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261217-1">
-  <link rel="stylesheet" href="../assets/css/redesign.css?v=20261217-1">
-  <link rel="stylesheet" href="../assets/css/theme.css?v=20261217-1">
-  <link rel="stylesheet" href="../assets/css/chrome.css?v=20261217-1">
-  <link rel="stylesheet" href="../assets/css/subpages.css?v=20261217-1">
-  <link rel="stylesheet" href="../assets/css/clean.css?v=20261217-1">
-  <link rel="stylesheet" href="../assets/css/polish.css?v=20261217-1">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261217-2">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=20261217-2">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=20261217-2">
+  <link rel="stylesheet" href="../assets/css/chrome.css?v=20261217-2">
+  <link rel="stylesheet" href="../assets/css/subpages.css?v=20261217-2">
+  <link rel="stylesheet" href="../assets/css/clean.css?v=20261217-2">
+  <link rel="stylesheet" href="../assets/css/polish.css?v=20261217-2">
   <script type="application/ld+json" id="structured-data">
 {
   "@context": "https://schema.org",
@@ -79,7 +79,9 @@
     "air-gapped install",
     "Git LFS",
     "离线安装",
-    "离线包"
+    "离线包",
+    "offline install prompt",
+    "离线安装提示词"
   ]
 }
   </script>
@@ -213,6 +215,31 @@
                     <span class="lang-en" lang="en"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">GitCode mirror (sign-in required) ↗</a></span></p>
                 </div>
               </div>
+              <div class="offline-agent">
+                <div class="lang-zh" lang="zh-CN">
+                  <div class="offline-agent__head">
+                    <div>
+                      <h3>把离线包交给 Agent</h3>
+                      <p class="offline-agent__sub">复制这段提示词，和离线包一起发给 coding agent。</p>
+                    </div>
+                    <button class="copy-btn" type="button" data-copy="#offline-agent-prompt-zh"><span class="copy-default">复制提示词</span><span class="copy-done">已复制</span></button>
+                  </div>
+                  <div class="offline-agent__prompt"><p id="offline-agent-prompt-zh">我给你的是 DitingAgent 0.1.13 离线安装包。请只使用包内文件，在无法访问外网的条件下完成安装。如果它是压缩包，请先解压；然后读取包内的 INSTALL-PROMPT.md，并遵循其中的步骤和硬性约束：确认 Python 3.12 或 3.13，使用当前系统的 install.sh 或 install.cmd 安装到默认的 ~/.diting/offline（Windows 为 %USERPROFILE%\.diting\offline），验证 diting-agent --version，并用 diting-agent setup --detect 识别当前宿主后注册 MCP。不要执行 npm install、不带 --no-index 的 pip install、git clone、curl、wget 或其他联网操作。缺少 Python 3.12/3.13 时请停止并如实报告；缺少 hdc 或 Command Line Tools 时也请说明。最后报告安装路径、版本、是否注册宿主和缺少的依赖，不要伪造成功。</p></div>
+                  <p class="offline-agent__foot">包内完整说明：<a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a></p>
+                </div>
+                <div class="lang-en" lang="en">
+                  <div class="offline-agent__head">
+                    <div>
+                      <h3>Give the offline bundle to an agent</h3>
+                      <p class="offline-agent__sub">Copy this prompt and send it with the bundle to your coding agent.</p>
+                    </div>
+                    <button class="copy-btn" type="button" data-copy="#offline-agent-prompt-en"><span class="copy-default">Copy prompt</span><span class="copy-done">Copied</span></button>
+                  </div>
+                  <div class="offline-agent__prompt"><p id="offline-agent-prompt-en">This is the DitingAgent 0.1.13 offline bundle. Use only files in the bundle and work without network access. If it is an archive, extract it first, then read the bundled INSTALL-PROMPT.md and follow its steps and constraints: confirm Python 3.12 or 3.13, run this OS's install.sh or install.cmd into the default ~/.diting/offline (on Windows, %USERPROFILE%\.diting\offline), verify diting-agent --version, and use diting-agent setup --detect to identify the current host before registering MCP. Do not run npm install, pip install without --no-index, git clone, curl, wget, or any other network operation. If Python 3.12 or 3.13 is missing, stop and report it honestly; also report missing hdc or Command Line Tools. Finally, report the install path, version, whether the host was registered, and any missing dependencies. Do not fake success.</p></div>
+                  <p class="offline-agent__foot">Full instructions inside the bundle: <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a></p>
+                </div>
+              </div>
+
               <div class="code-box">
                 <div class="code-top">
                   <span>terminal / bash</span>
@@ -224,7 +251,7 @@ cd diting-agent-0.1.13-offline
 ~/.diting/offline/venv/bin/diting-agent setup --client dsh --yes</code></pre>
               </div>
               <details class="offline-windows">
-                <summary><span><span class="lang-zh" lang="zh-CN">Windows PowerShell 命令</span><span class="lang-en" lang="en">Windows PowerShell commands</span></span></summary>
+                <summary><span><span class="lang-zh" lang="zh-CN">Windows 命令（推荐 install.cmd）</span><span class="lang-en" lang="en">Windows commands (install.cmd recommended)</span></span></summary>
                 <div class="code-box">
                   <div class="code-top">
                     <span>PowerShell</span>
@@ -232,10 +259,14 @@ cd diting-agent-0.1.13-offline
                   </div>
                   <pre><code id="offline-windows-code">Expand-Archive diting-agent-0.1.13-offline.zip -DestinationPath .
 cd diting-agent-0.1.13-offline
-./install.ps1 -Prefix "$env:USERPROFILE\.diting\offline" -NoSetup
+.\install.cmd -Prefix "$env:USERPROFILE\.diting\offline" -NoSetup
 &amp; "$env:USERPROFILE\.diting\offline\venv\Scripts\diting-agent.exe" setup --client dsh --yes</code></pre>
                 </div>
               </details>
+              <p class="device-note">
+                <span class="lang-zh" lang="zh-CN">Windows 如遇到 <code>PSSecurityException</code> 或 “running scripts is disabled”，请使用 <code>.\install.cmd</code>；也可以显式执行 <code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1</code>。</span>
+                <span class="lang-en" lang="en">If Windows reports <code>PSSecurityException</code> or “running scripts is disabled”, use <code>.\install.cmd</code>; alternatively run <code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1</code>.</span>
+              </p>
               <p class="device-note">
                 <span class="lang-zh" lang="zh-CN">要求预先安装 Python 3.12 或 3.13。GitHub Releases 可直接下载，GitCode 镜像需要登录；请先在联网机器下载并用 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/SHA256SUMS-offline-0.1.13.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> 校验。离线包不包含 Python、hdc 和华为 Command Line Tools；安装阶段使用 <code>--no-index</code>，不会访问网络，也不需要 Node.js 或 npx。包内同时提供 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a> 和 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/README-OFFLINE.md" target="_blank" rel="noopener noreferrer">README-OFFLINE.md</a>；Windows 命令见上方。</span>
                 <span class="lang-en" lang="en">Requires Python 3.12 or 3.13 to be installed. GitHub release downloads need no sign-in; the GitCode mirror requires sign-in. Download and verify the bundle with <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/SHA256SUMS-offline-0.1.13.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> on a networked machine first. The bundle does not include Python, hdc, or Huawei Command Line Tools. Installation uses <code>--no-index</code> and does not reach the network; Node.js and npx are not required. The archive also includes <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a> and <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/README-OFFLINE.md" target="_blank" rel="noopener noreferrer">README-OFFLINE.md</a>; see the Windows commands above.</span>
@@ -415,6 +446,6 @@ npx diting-agents@latest mcp \
     </div>
   </footer>
 
-  <script src="../assets/js/site.js?v=20261217-1" defer></script>
+  <script src="../assets/js/site.js?v=20261217-2" defer></script>
 </body>
 </html>
