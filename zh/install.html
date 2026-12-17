@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>安装 DitingAgent — 鸿蒙性能分析环境配置</title>
   <link rel="icon" href="../assets/img/favicon.png" type="image/png">
-  <meta name="description" content="使用 npx 或离线包安装 DitingAgent，注册宿主 Agent，运行健康检查；支持 AI 驱动的鸿蒙性能分析，并按需开启 22 个鸿蒙设备与构建工具，用于构建、签名、安装、Trace 抓取和 testcase。">
+  <meta name="description" content="使用 npx 或 GitHub Release 离线包安装 DitingAgent，注册宿主 Agent，运行健康检查；支持 AI 驱动的鸿蒙性能分析，并按需开启 22 个鸿蒙设备与构建工具，用于构建、签名、安装、Trace 抓取和 testcase。">
   <link rel="canonical" href="https://diting.work/zh/install.html">
   <link rel="alternate" hreflang="en" href="https://diting.work/install.html">
   <link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/install.html">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Diting">
   <meta property="og:title" content="安装 DitingAgent — 鸿蒙性能分析环境配置">
-  <meta property="og:description" content="使用 npx 或离线包安装 DitingAgent，注册宿主 Agent，运行健康检查；支持 AI 驱动的鸿蒙性能分析，并按需开启 22 个鸿蒙设备与构建工具，用于构建、签名、安装、Trace 抓取和 testcase。">
+  <meta property="og:description" content="使用 npx 或 GitHub Release 离线包安装 DitingAgent，注册宿主 Agent，运行健康检查；支持 AI 驱动的鸿蒙性能分析，并按需开启 22 个鸿蒙设备与构建工具，用于构建、签名、安装、Trace 抓取和 testcase。">
   <meta property="og:url" content="https://diting.work/zh/install.html">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="安装 DitingAgent — 鸿蒙性能分析环境配置">
-  <meta name="twitter:description" content="使用 npx 或离线包安装 DitingAgent，注册宿主 Agent，运行健康检查；支持 AI 驱动的鸿蒙性能分析，并按需开启 22 个鸿蒙设备与构建工具，用于构建、签名、安装、Trace 抓取和 testcase。">
+  <meta name="twitter:description" content="使用 npx 或 GitHub Release 离线包安装 DitingAgent，注册宿主 Agent，运行健康检查；支持 AI 驱动的鸿蒙性能分析，并按需开启 22 个鸿蒙设备与构建工具，用于构建、签名、安装、Trace 抓取和 testcase。">
   <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
   <meta name="keywords" content="鸿蒙性能, 鸿蒙性能分析, 鸿蒙性能优化, 鸿蒙性能调优, 鸿蒙性能测试, 鸿蒙性能分析工具, 鸿蒙性能工具, 鸿蒙卡顿, 鸿蒙卡顿分析, 鸿蒙掉帧, 鸿蒙掉帧分析, 鸿蒙帧率分析, 鸿蒙冷启动, 鸿蒙冷启动分析, 鸿蒙启动优化, 鸿蒙响应时延, 鸿蒙完成时延, 鸿蒙 Trace, 鸿蒙 Trace 分析, 鸿蒙内存分析, 鸿蒙内存泄漏, 鸿蒙堆内存, 鸿蒙 native 内存, 鸿蒙 GC, 鸿蒙 Binder, 鸿蒙 IPC, 鸿蒙关键路径, 鸿蒙源码归因, ArkTS, HTrace, perf.data, AI 性能分析, AI 性能分析工具, AI性能分析, AI 性能优化, AI 驱动的性能分析, AI 应用性能分析, AI Agent 性能分析, 鸿蒙 AI 性能分析, AI performance analysis, AI-assisted performance analysis, AI performance profiling, AI app performance, AI Agent performance, HarmonyOS, HarmonyOS 性能, HarmonyOS 性能分析, HarmonyOS performance analysis, 谛听, Diting, DitingAgent, MCP server, 宿主 Agent, offline install, offline package, air-gapped install, Git LFS, 离线安装, 离线包">
   <meta name="theme-color" content="#06101f">
@@ -44,7 +44,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "安装 DitingAgent — 鸿蒙性能分析环境配置",
-  "description": "使用 npx 或离线包安装 DitingAgent，注册宿主 Agent，运行健康检查；支持 AI 驱动的鸿蒙性能分析，并按需开启 22 个鸿蒙设备与构建工具，用于构建、签名、安装、Trace 抓取和 testcase。",
+  "description": "使用 npx 或 GitHub Release 离线包安装 DitingAgent，注册宿主 Agent，运行健康检查；支持 AI 驱动的鸿蒙性能分析，并按需开启 22 个鸿蒙设备与构建工具，用于构建、签名、安装、Trace 抓取和 testcase。",
   "url": "https://diting.work/zh/install.html",
   "inLanguage": "zh-CN",
   "isPartOf": {
@@ -192,21 +192,25 @@
             <section class="install-section" id="offline" aria-labelledby="offline-title">
               <h2 id="offline-title"><span class="lang-zh" lang="zh-CN">离线安装（无外网）</span><span class="lang-en" lang="en">Offline install (air-gapped)</span></h2>
               <p>
-                <span class="lang-zh" lang="zh-CN">目标机器不能访问 npm、PyPI 或 GitHub 时，使用 Git LFS 仓库中的离线包。包内含 DitingAgent 0.1.13、全部 MCP 依赖、Trace Streamer、skills、安装脚本和安装 Prompt。</span>
-                <span class="lang-en" lang="en">Use the Git LFS bundle when the target machine cannot reach npm, PyPI, or GitHub. It contains DitingAgent 0.1.13, all MCP dependencies, Trace Streamer, skills, installers, and an install prompt.</span>
+                <span class="lang-zh" lang="zh-CN">目标机器不能访问 npm、PyPI 或 GitHub 时，使用离线包。包内含 DitingAgent 0.1.13、全部 MCP 依赖、Trace Streamer、skills、安装脚本和安装 Prompt。</span>
+                <span class="lang-en" lang="en">Use the offline bundle when the target machine cannot reach npm, PyPI, or GitHub. It contains DitingAgent 0.1.13, all MCP dependencies, Trace Streamer, skills, installers, and an install prompt.</span>
               </p>
               <div class="requirements">
                 <div class="requirement">
                   <strong>macOS / Linux</strong>
-                  <p><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.tar.gz" target="_blank" rel="noopener noreferrer">diting-agent-0.1.13-offline.tar.gz ↗</a><br>
-                    <span class="lang-zh" lang="zh-CN">约 60 MB · 登录 GitCode 后点击下载</span>
-                    <span class="lang-en" lang="en">About 60 MB · sign in to GitCode and choose Download</span></p>
+                  <p><a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/diting-agent-0.1.13-offline.tar.gz" target="_blank" rel="noopener noreferrer">diting-agent-0.1.13-offline.tar.gz ↓</a><br>
+                    <span class="lang-zh" lang="zh-CN">约 60 MB · GitHub Releases 直接下载</span>
+                    <span class="lang-en" lang="en">About 60 MB · direct download from GitHub Releases</span><br>
+                    <span class="lang-zh" lang="zh-CN"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.tar.gz" target="_blank" rel="noopener noreferrer">GitCode 镜像（需登录）↗</a></span>
+                    <span class="lang-en" lang="en"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.tar.gz" target="_blank" rel="noopener noreferrer">GitCode mirror (sign-in required) ↗</a></span></p>
                 </div>
                 <div class="requirement">
                   <strong>Windows</strong>
-                  <p><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">diting-agent-0.1.13-offline.zip ↗</a><br>
-                    <span class="lang-zh" lang="zh-CN">约 60 MB · 登录 GitCode 下载，使用包内 PowerShell 安装脚本</span>
-                    <span class="lang-en" lang="en">About 60 MB · sign in to GitCode, then use the bundled PowerShell installer</span></p>
+                  <p><a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">diting-agent-0.1.13-offline.zip ↓</a><br>
+                    <span class="lang-zh" lang="zh-CN">约 60 MB · GitHub Releases 直接下载 · 使用包内 PowerShell 安装脚本</span>
+                    <span class="lang-en" lang="en">About 60 MB · direct download from GitHub Releases · bundled PowerShell installer</span><br>
+                    <span class="lang-zh" lang="zh-CN"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">GitCode 镜像（需登录）↗</a></span>
+                    <span class="lang-en" lang="en"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">GitCode mirror (sign-in required) ↗</a></span></p>
                 </div>
               </div>
               <div class="code-box">
@@ -233,8 +237,8 @@ cd diting-agent-0.1.13-offline
                 </div>
               </details>
               <p class="device-note">
-                <span class="lang-zh" lang="zh-CN">要求预先安装 Python 3.12 或 3.13。GitCode 的 LFS 下载需要登录；请先在联网机器下载并用 SHA256SUMS 校验。离线包不包含 Python、hdc 和华为 Command Line Tools；安装阶段使用 <code>--no-index</code>，不会访问网络。包内同时提供 INSTALL-PROMPT.md 和 README-OFFLINE.md；Windows 命令见上方。</span>
-                <span class="lang-en" lang="en">Requires Python 3.12 or 3.13 to be installed. GitCode requires sign-in for LFS downloads; download and verify the bundle with SHA256SUMS on a networked machine first. The bundle does not include Python, hdc, or Huawei Command Line Tools. Installation uses <code>--no-index</code> and does not reach the network. The archive also includes INSTALL-PROMPT.md and README-OFFLINE.md; see the Windows commands above.</span>
+                <span class="lang-zh" lang="zh-CN">要求预先安装 Python 3.12 或 3.13。GitHub Releases 可直接下载，GitCode 镜像需要登录；请先在联网机器下载并用 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/SHA256SUMS-offline-0.1.13.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> 校验。离线包不包含 Python、hdc 和华为 Command Line Tools；安装阶段使用 <code>--no-index</code>，不会访问网络，也不需要 Node.js 或 npx。包内同时提供 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a> 和 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/README-OFFLINE.md" target="_blank" rel="noopener noreferrer">README-OFFLINE.md</a>；Windows 命令见上方。</span>
+                <span class="lang-en" lang="en">Requires Python 3.12 or 3.13 to be installed. GitHub release downloads need no sign-in; the GitCode mirror requires sign-in. Download and verify the bundle with <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/SHA256SUMS-offline-0.1.13.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> on a networked machine first. The bundle does not include Python, hdc, or Huawei Command Line Tools. Installation uses <code>--no-index</code> and does not reach the network; Node.js and npx are not required. The archive also includes <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a> and <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/README-OFFLINE.md" target="_blank" rel="noopener noreferrer">README-OFFLINE.md</a>; see the Windows commands above.</span>
               </p>
             </section>
 
