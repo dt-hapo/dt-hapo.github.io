@@ -201,16 +201,16 @@
                 <div class="requirement">
                   <strong>macOS / Linux</strong>
                   <p><a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/diting-agent-0.1.13-offline.tar.gz" target="_blank" rel="noopener noreferrer">diting-agent-0.1.13-offline.tar.gz ↓</a><br>
-                    <span class="lang-zh" lang="zh-CN">约 60 MB · GitHub Releases 直接下载</span>
-                    <span class="lang-en" lang="en">About 60 MB · direct download from GitHub Releases</span><br>
+                    <span class="lang-zh" lang="zh-CN">约 75 MB · GitHub Releases 直接下载</span>
+                    <span class="lang-en" lang="en">About 75 MB · direct download from GitHub Releases</span><br>
                     <span class="lang-zh" lang="zh-CN"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.tar.gz" target="_blank" rel="noopener noreferrer">GitCode 镜像（需登录）↗</a></span>
                     <span class="lang-en" lang="en"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.tar.gz" target="_blank" rel="noopener noreferrer">GitCode mirror (sign-in required) ↗</a></span></p>
                 </div>
                 <div class="requirement">
                   <strong>Windows</strong>
                   <p><a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">diting-agent-0.1.13-offline.zip ↓</a><br>
-                    <span class="lang-zh" lang="zh-CN">约 60 MB · GitHub Releases 直接下载 · 使用包内 PowerShell 安装脚本</span>
-                    <span class="lang-en" lang="en">About 60 MB · direct download from GitHub Releases · bundled PowerShell installer</span><br>
+                    <span class="lang-zh" lang="zh-CN">约 75 MB · GitHub Releases 直接下载 · 使用包内 install.cmd（自动 Bypass 执行策略）</span>
+                    <span class="lang-en" lang="en">About 75 MB · direct download from GitHub Releases · bundled install.cmd installer</span><br>
                     <span class="lang-zh" lang="zh-CN"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">GitCode 镜像（需登录）↗</a></span>
                     <span class="lang-en" lang="en"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">GitCode mirror (sign-in required) ↗</a></span></p>
                 </div>
@@ -224,7 +224,7 @@
                     </div>
                     <button class="copy-btn" type="button" data-copy="#offline-agent-prompt-zh"><span class="copy-default">复制提示词</span><span class="copy-done">已复制</span></button>
                   </div>
-                  <div class="offline-agent__prompt"><p id="offline-agent-prompt-zh">我给你的是 DitingAgent 0.1.13 离线安装包。请只使用包内文件，在无法访问外网的条件下完成安装。如果它是压缩包，请先解压；然后读取包内的 INSTALL-PROMPT.md，并遵循其中的步骤和硬性约束：确认 Python 3.12 或 3.13，使用当前系统的 install.sh 或 install.cmd 安装到默认的 ~/.diting/offline（Windows 为 %USERPROFILE%\.diting\offline），验证 diting-agent --version，并用 diting-agent setup --detect 识别当前宿主后注册 MCP。不要执行 npm install、不带 --no-index 的 pip install、git clone、curl、wget 或其他联网操作。缺少 Python 3.12/3.13 时请停止并如实报告；缺少 hdc 或 Command Line Tools 时也请说明。最后报告安装路径、版本、是否注册宿主和缺少的依赖，不要伪造成功。</p></div>
+                  <div class="offline-agent__prompt"><p id="offline-agent-prompt-zh">我给你的是 DitingAgent 0.1.13 离线安装包。请只使用包内文件，在无法访问外网的条件下完成安装。如果它是压缩包，请先解压；然后读取包内的 INSTALL-PROMPT.md，并遵循其中的步骤和硬性约束：确认 Python 3.12 或 3.13，使用当前系统的 install.sh 或 install.cmd 安装到默认的 ~/.diting/offline（Windows 为 %USERPROFILE%\.diting\offline），验证 diting-agent --version，并用 diting-agent setup --detect 识别当前宿主后注册 MCP；若未检测到已支持的宿主但当前环境是 MCP 客户端，改成 diting-agent setup --client generic，并把输出中的 mcpServers JSON 合并到该客户端的 MCP 配置。不要执行 npm install、不带 --no-index 的 pip install、git clone、curl、wget 或其他联网操作。缺少 Python 3.12/3.13 时请停止并如实报告；缺少 hdc 或 Command Line Tools 时也请说明。最后报告安装路径、版本、是否注册宿主和缺少的依赖，不要伪造成功。</p></div>
                   <p class="offline-agent__foot">包内完整说明：<a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a></p>
                 </div>
                 <div class="lang-en" lang="en">
@@ -235,7 +235,7 @@
                     </div>
                     <button class="copy-btn" type="button" data-copy="#offline-agent-prompt-en"><span class="copy-default">Copy prompt</span><span class="copy-done">Copied</span></button>
                   </div>
-                  <div class="offline-agent__prompt"><p id="offline-agent-prompt-en">This is the DitingAgent 0.1.13 offline bundle. Use only files in the bundle and work without network access. If it is an archive, extract it first, then read the bundled INSTALL-PROMPT.md and follow its steps and constraints: confirm Python 3.12 or 3.13, run this OS's install.sh or install.cmd into the default ~/.diting/offline (on Windows, %USERPROFILE%\.diting\offline), verify diting-agent --version, and use diting-agent setup --detect to identify the current host before registering MCP. Do not run npm install, pip install without --no-index, git clone, curl, wget, or any other network operation. If Python 3.12 or 3.13 is missing, stop and report it honestly; also report missing hdc or Command Line Tools. Finally, report the install path, version, whether the host was registered, and any missing dependencies. Do not fake success.</p></div>
+                  <div class="offline-agent__prompt"><p id="offline-agent-prompt-en">This is the DitingAgent 0.1.13 offline bundle. Use only files in the bundle and work without network access. If it is an archive, extract it first, then read the bundled INSTALL-PROMPT.md and follow its steps and constraints: confirm Python 3.12 or 3.13, run this OS's install.sh or install.cmd into the default ~/.diting/offline (on Windows, %USERPROFILE%\.diting\offline), verify diting-agent --version, and use diting-agent setup --detect to identify the current host before registering MCP; if no supported host is detected but this is an MCP client, use diting-agent setup --client generic and merge the printed mcpServers JSON into the client's MCP config. Do not run npm install, pip install without --no-index, git clone, curl, wget, or any other network operation. If Python 3.12 or 3.13 is missing, stop and report it honestly; also report missing hdc or Command Line Tools. Finally, report the install path, version, whether the host was registered, and any missing dependencies. Do not fake success.</p></div>
                   <p class="offline-agent__foot">Full instructions inside the bundle: <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a></p>
                 </div>
               </div>
@@ -276,8 +276,8 @@ cd diting-agent-0.1.13-offline
             <section class="install-section" id="host" aria-labelledby="host-title">
               <h2 id="host-title"><span class="lang-zh" lang="zh-CN">注册到宿主</span><span class="lang-en" lang="en">Register with a host</span></h2>
               <p>
-                <span class="lang-zh" lang="zh-CN"><code>setup --detect</code> 先列出本机检测到的宿主，再选择对应客户端写入配置。支持 dsh、codex、claude_code、cursor、qwen_code、opencode、kimi、qoder、zcode、trae；<code>--client generic</code> 可输出 JSON。</span>
-                <span class="lang-en" lang="en"><code>setup --detect</code> lists detected hosts, then writes the matching client config. Supported clients include dsh, codex, claude_code, cursor, qwen_code, opencode, kimi, qoder, zcode, and trae; <code>--client generic</code> prints JSON.</span>
+                <span class="lang-zh" lang="zh-CN"><code>setup --detect</code> 先列出本机检测到的宿主，再选择对应客户端写入配置。支持 dsh、codex、claude_code、cursor、qwen_code、opencode、kimi、qoder、zcode、trae；其他支持 MCP 的通用 Agent 用 <code>--client generic</code> 生成 JSON。</span>
+                <span class="lang-en" lang="en"><code>setup --detect</code> lists detected hosts, then writes the matching client config. Supported clients include dsh, codex, claude_code, cursor, qwen_code, opencode, kimi, qoder, zcode, and trae; other MCP-compatible agents can generate JSON with <code>--client generic</code>.</span>
               </p>
               <div class="code-box">
                 <div class="code-top">
@@ -292,6 +292,10 @@ npx diting-agents@latest setup --client dsh --yes --allow-root ~/traces
 npx diting-agents@latest setup --client dsh --client codex --yes
 npx diting-agents@latest setup --client generic</code></pre>
               </div>
+              <p class="device-note">
+                <span class="lang-zh" lang="zh-CN"><code>--client generic</code> 只把含 <code>mcpServers</code> 的 JSON 打印到标准输出，不写宿主配置，也不安装 skills。把其中的 <code>command</code> / <code>args</code> 配置到对应 MCP 客户端即可。</span>
+                <span class="lang-en" lang="en"><code>--client generic</code> prints an <code>mcpServers</code> JSON document to stdout; it writes no host config and installs no skills. Use the printed <code>command</code> / <code>args</code> in your MCP client's configuration.</span>
+              </p>
               <p class="device-note"><span class="lang-zh" lang="zh-CN">写入后重启宿主或重载宿主插件。移除托管块使用 <code>setup --client dsh --uninstall --yes</code>，其他配置保持不变。</span><span class="lang-en" lang="en">Restart the host or reload the host plugin after writing. Remove the managed block with <code>setup --client dsh --uninstall --yes</code>; other config is left unchanged.</span></p>              <p class="device-note"><span class="lang-zh" lang="zh-CN">可选：运行 <code>npx diting-agents@latest install-skills --yes</code>，把场景方法论和工作流 Skill 安装到共享的 <code>~/.agents/skills</code>。</span><span class="lang-en" lang="en">Optional: run <code>npx diting-agents@latest install-skills --yes</code> to install scenario methodology and workflow skills into the shared <code>~/.agents/skills</code>.</span></p>
 
             </section>
