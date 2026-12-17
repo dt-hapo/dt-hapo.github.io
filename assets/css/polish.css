@@ -1663,3 +1663,50 @@ html[lang="en"] .page-hero h1,
 html[lang="zh-CN"] .page-hero h1 {
   font-size: clamp(2rem, 3.4vw, 3.4rem);
 }
+
+
+/* Collapsible Windows companion to the offline macOS/Linux command block. */
+.offline-windows {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.offline-windows > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+
+.offline-windows > summary::-webkit-details-marker {
+  display: none;
+}
+
+.offline-windows > summary::after {
+  content: "+";
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.offline-windows[open] > summary::after {
+  content: "−";
+}
+
+.offline-windows > .code-box {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}

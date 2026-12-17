@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install DitingAgent — HarmonyOS Performance Analysis Setup</title>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
-  <meta name="description" content="Install DitingAgent for AI-assisted HarmonyOS performance analysis: run npx setup, register a host agent, run health checks, and enable 22 optional HarmonyOS device and build tools for build, sign, install, trace capture, and testcases.">
+  <meta name="description" content="Install DitingAgent for AI-assisted HarmonyOS performance analysis: run npx setup or install offline from the Git LFS bundle, register a host agent, run health checks, and enable 22 optional HarmonyOS device and build tools for build, sign, install, trace capture, and testcases.">
   <link rel="canonical" href="https://diting.work/install.html">
   <link rel="alternate" hreflang="en" href="https://diting.work/install.html">
   <link rel="alternate" hreflang="zh-CN" href="https://diting.work/zh/install.html">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Diting">
   <meta property="og:title" content="Install DitingAgent — HarmonyOS Performance Analysis Setup">
-  <meta property="og:description" content="Install DitingAgent for AI-assisted HarmonyOS performance analysis: run npx setup, register a host agent, run health checks, and enable 22 optional HarmonyOS device and build tools for build, sign, install, trace capture, and testcases.">
+  <meta property="og:description" content="Install DitingAgent for AI-assisted HarmonyOS performance analysis: run npx setup or install offline from the Git LFS bundle, register a host agent, run health checks, and enable 22 optional HarmonyOS device and build tools for build, sign, install, trace capture, and testcases.">
   <meta property="og:url" content="https://diting.work/install.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
@@ -24,9 +24,9 @@
   <meta property="og:image:alt" content="Diting — HarmonyOS app performance analysis">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Install DitingAgent — HarmonyOS Performance Analysis Setup">
-  <meta name="twitter:description" content="Install DitingAgent for AI-assisted HarmonyOS performance analysis: run npx setup, register a host agent, run health checks, and enable 22 optional HarmonyOS device and build tools for build, sign, install, trace capture, and testcases.">
+  <meta name="twitter:description" content="Install DitingAgent for AI-assisted HarmonyOS performance analysis: run npx setup or install offline from the Git LFS bundle, register a host agent, run health checks, and enable 22 optional HarmonyOS device and build tools for build, sign, install, trace capture, and testcases.">
   <meta name="twitter:image" content="https://diting.work/assets/img/og-card.jpg">
-  <meta name="keywords" content="Diting, DitingAgent, 谛听, 鸿蒙性能, 鸿蒙性能分析, 鸿蒙性能优化, 鸿蒙性能测试, 鸿蒙卡顿分析, 鸿蒙掉帧, 鸿蒙内存泄漏, 鸿蒙 Trace, HarmonyOS, HarmonyOS performance, HarmonyOS performance analysis, HarmonyOS performance testing, HarmonyOS performance optimization, HarmonyOS performance tools, HarmonyOS jank, HarmonyOS dropped frames, HarmonyOS frame rate, HarmonyOS cold start, HarmonyOS memory analysis, HarmonyOS memory leak, HarmonyOS Trace, HarmonyOS Trace analysis, HarmonyOS GC, HarmonyOS Binder, HarmonyOS IPC, HarmonyOS critical path, ArkTS, native memory, HTrace, perf.data, AI performance analysis, AI-assisted performance analysis, AI performance profiling, AI app performance, AI Agent performance, HarmonyOS AI performance analysis, MCP server, host agent, Claude Code, Codex, DeepSeek Harness">
+  <meta name="keywords" content="Diting, DitingAgent, 谛听, 鸿蒙性能, 鸿蒙性能分析, 鸿蒙性能优化, 鸿蒙性能测试, 鸿蒙卡顿分析, 鸿蒙掉帧, 鸿蒙内存泄漏, 鸿蒙 Trace, HarmonyOS, HarmonyOS performance, HarmonyOS performance analysis, HarmonyOS performance testing, HarmonyOS performance optimization, HarmonyOS performance tools, HarmonyOS jank, HarmonyOS dropped frames, HarmonyOS frame rate, HarmonyOS cold start, HarmonyOS memory analysis, HarmonyOS memory leak, HarmonyOS Trace, HarmonyOS Trace analysis, HarmonyOS GC, HarmonyOS Binder, HarmonyOS IPC, HarmonyOS critical path, ArkTS, native memory, HTrace, perf.data, AI performance analysis, AI-assisted performance analysis, AI performance profiling, AI app performance, AI Agent performance, HarmonyOS AI performance analysis, MCP server, host agent, Claude Code, Codex, DeepSeek Harness, offline install, offline package, air-gapped install, Git LFS, 离线安装, 离线包">
   <meta name="theme-color" content="#06101f">
   <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -41,19 +41,19 @@
       } catch (error) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261216-3">
-  <link rel="stylesheet" href="assets/css/redesign.css?v=20261216-3">
-  <link rel="stylesheet" href="assets/css/theme.css?v=20261216-3">
-  <link rel="stylesheet" href="assets/css/chrome.css?v=20261216-3">
-  <link rel="stylesheet" href="assets/css/subpages.css?v=20261216-3">
-  <link rel="stylesheet" href="assets/css/clean.css?v=20261216-3">
-  <link rel="stylesheet" href="assets/css/polish.css?v=20261216-3">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217-1">
+  <link rel="stylesheet" href="assets/css/redesign.css?v=20261217-1">
+  <link rel="stylesheet" href="assets/css/theme.css?v=20261217-1">
+  <link rel="stylesheet" href="assets/css/chrome.css?v=20261217-1">
+  <link rel="stylesheet" href="assets/css/subpages.css?v=20261217-1">
+  <link rel="stylesheet" href="assets/css/clean.css?v=20261217-1">
+  <link rel="stylesheet" href="assets/css/polish.css?v=20261217-1">
   <script type="application/ld+json" id="structured-data">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Install DitingAgent — HarmonyOS Performance Analysis Setup",
-  "description": "Install DitingAgent for AI-assisted HarmonyOS performance analysis: run npx setup, register a host agent, run health checks, and enable 22 optional HarmonyOS device and build tools for build, sign, install, trace capture, and testcases.",
+  "description": "Install DitingAgent for AI-assisted HarmonyOS performance analysis: run npx setup or install offline from the Git LFS bundle, register a host agent, run health checks, and enable 22 optional HarmonyOS device and build tools for build, sign, install, trace capture, and testcases.",
   "url": "https://diting.work/install.html",
   "inLanguage": "en",
   "isPartOf": {
@@ -82,7 +82,13 @@
     "host agent",
     "DitingAgent",
     "Diting",
-    "谛听"
+    "谛听",
+    "offline install",
+    "offline package",
+    "air-gapped install",
+    "Git LFS",
+    "离线安装",
+    "离线包"
   ]
 }
   </script>
@@ -145,10 +151,11 @@
             <ol>
               <li><a href="#requirements"><span>01</span><span><span class="lang-zh" lang="zh-CN">前置条件</span><span class="lang-en" lang="en">Requirements</span></span></a></li>
               <li><a href="#install"><span>02</span><span><span class="lang-zh" lang="zh-CN">安装依赖</span><span class="lang-en" lang="en">Install</span></span></a></li>
-              <li><a href="#host"><span>03</span><span><span class="lang-zh" lang="zh-CN">注册宿主</span><span class="lang-en" lang="en">Host setup</span></span></a></li>
-              <li><a href="#verify"><span>04</span><span><span class="lang-zh" lang="zh-CN">健康检查</span><span class="lang-en" lang="en">Verify</span></span></a></li>
-              <li><a href="#server"><span>05</span><span><span class="lang-zh" lang="zh-CN">调试（可选）</span><span class="lang-en" lang="en">Debug (optional)</span></span></a></li>
-              <li><a href="#device"><span>06</span><span><span class="lang-zh" lang="zh-CN">设备与构建</span><span class="lang-en" lang="en">Device &amp; build</span></span></a></li>
+              <li><a href="#offline"><span>03</span><span><span class="lang-zh" lang="zh-CN">离线安装</span><span class="lang-en" lang="en">Offline install</span></span></a></li>
+              <li><a href="#host"><span>04</span><span><span class="lang-zh" lang="zh-CN">注册宿主</span><span class="lang-en" lang="en">Host setup</span></span></a></li>
+              <li><a href="#verify"><span>05</span><span><span class="lang-zh" lang="zh-CN">健康检查</span><span class="lang-en" lang="en">Verify</span></span></a></li>
+              <li><a href="#server"><span>06</span><span><span class="lang-zh" lang="zh-CN">调试（可选）</span><span class="lang-en" lang="en">Debug (optional)</span></span></a></li>
+              <li><a href="#device"><span>07</span><span><span class="lang-zh" lang="zh-CN">设备与构建</span><span class="lang-en" lang="en">Device &amp; build</span></span></a></li>
             </ol>
           </aside>
 
@@ -191,8 +198,57 @@
               </div>
             </section>
 
+            <section class="install-section" id="offline" aria-labelledby="offline-title">
+              <h2 id="offline-title"><span class="lang-zh" lang="zh-CN">离线安装（无外网）</span><span class="lang-en" lang="en">Offline install (air-gapped)</span></h2>
+              <p>
+                <span class="lang-zh" lang="zh-CN">目标机器不能访问 npm、PyPI 或 GitHub 时，使用 Git LFS 仓库中的离线包。包内含 DitingAgent 0.1.13、全部 MCP 依赖、Trace Streamer、skills、安装脚本和安装 Prompt。</span>
+                <span class="lang-en" lang="en">Use the Git LFS bundle when the target machine cannot reach npm, PyPI, or GitHub. It contains DitingAgent 0.1.13, all MCP dependencies, Trace Streamer, skills, installers, and an install prompt.</span>
+              </p>
+              <div class="requirements">
+                <div class="requirement">
+                  <strong>macOS / Linux</strong>
+                  <p><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.tar.gz" target="_blank" rel="noopener noreferrer">diting-agent-0.1.13-offline.tar.gz ↗</a><br>
+                    <span class="lang-zh" lang="zh-CN">约 60 MB · 登录 GitCode 后点击下载</span>
+                    <span class="lang-en" lang="en">About 60 MB · sign in to GitCode and choose Download</span></p>
+                </div>
+                <div class="requirement">
+                  <strong>Windows</strong>
+                  <p><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">diting-agent-0.1.13-offline.zip ↗</a><br>
+                    <span class="lang-zh" lang="zh-CN">约 60 MB · 登录 GitCode 下载，使用包内 PowerShell 安装脚本</span>
+                    <span class="lang-en" lang="en">About 60 MB · sign in to GitCode, then use the bundled PowerShell installer</span></p>
+                </div>
+              </div>
+              <div class="code-box">
+                <div class="code-top">
+                  <span>terminal / bash</span>
+                  <button class="copy-btn" type="button" data-copy="#offline-code"><span class="copy-default"><span class="lang-zh" lang="zh-CN">复制</span><span class="lang-en" lang="en">Copy</span></span><span class="copy-done"><span class="lang-zh" lang="zh-CN">已复制</span><span class="lang-en" lang="en">Copied</span></span></button>
+                </div>
+                <pre><code id="offline-code">tar -xzf diting-agent-0.1.13-offline.tar.gz
+cd diting-agent-0.1.13-offline
+./install.sh --prefix "$HOME/.diting/offline" --no-setup
+~/.diting/offline/venv/bin/diting-agent setup --client dsh --yes</code></pre>
+              </div>
+              <details class="offline-windows">
+                <summary><span><span class="lang-zh" lang="zh-CN">Windows PowerShell 命令</span><span class="lang-en" lang="en">Windows PowerShell commands</span></span></summary>
+                <div class="code-box">
+                  <div class="code-top">
+                    <span>PowerShell</span>
+                    <button class="copy-btn" type="button" data-copy="#offline-windows-code"><span class="copy-default"><span class="lang-zh" lang="zh-CN">复制</span><span class="lang-en" lang="en">Copy</span></span><span class="copy-done"><span class="lang-zh" lang="zh-CN">已复制</span><span class="lang-en" lang="en">Copied</span></span></button>
+                  </div>
+                  <pre><code id="offline-windows-code">Expand-Archive diting-agent-0.1.13-offline.zip -DestinationPath .
+cd diting-agent-0.1.13-offline
+./install.ps1 -Prefix "$env:USERPROFILE\.diting\offline" -NoSetup
+&amp; "$env:USERPROFILE\.diting\offline\venv\Scripts\diting-agent.exe" setup --client dsh --yes</code></pre>
+                </div>
+              </details>
+              <p class="device-note">
+                <span class="lang-zh" lang="zh-CN">要求预先安装 Python 3.12 或 3.13。GitCode 的 LFS 下载需要登录；请先在联网机器下载并用 SHA256SUMS 校验。离线包不包含 Python、hdc 和华为 Command Line Tools；安装阶段使用 <code>--no-index</code>，不会访问网络。包内同时提供 INSTALL-PROMPT.md 和 README-OFFLINE.md；Windows 命令见上方。</span>
+                <span class="lang-en" lang="en">Requires Python 3.12 or 3.13 to be installed. GitCode requires sign-in for LFS downloads; download and verify the bundle with SHA256SUMS on a networked machine first. The bundle does not include Python, hdc, or Huawei Command Line Tools. Installation uses <code>--no-index</code> and does not reach the network. The archive also includes INSTALL-PROMPT.md and README-OFFLINE.md; see the Windows commands above.</span>
+              </p>
+            </section>
+
             <section class="install-section" id="host" aria-labelledby="host-title">
-              <h2 id="host-title"><span class="lang-zh" lang="zh-CN">注册到 宿主</span><span class="lang-en" lang="en">Register with an host</span></h2>
+              <h2 id="host-title"><span class="lang-zh" lang="zh-CN">注册到宿主</span><span class="lang-en" lang="en">Register with a host</span></h2>
               <p>
                 <span class="lang-zh" lang="zh-CN"><code>setup --detect</code> 先列出本机检测到的宿主，再选择对应客户端写入配置。支持 dsh、codex、claude_code、cursor、qwen_code、opencode、kimi、qoder、zcode、trae；<code>--client generic</code> 可输出 JSON。</span>
                 <span class="lang-en" lang="en"><code>setup --detect</code> lists detected hosts, then writes the matching client config. Supported clients include dsh, codex, claude_code, cursor, qwen_code, opencode, kimi, qoder, zcode, and trae; <code>--client generic</code> prints JSON.</span>
@@ -364,6 +420,6 @@ npx diting-agents@latest mcp \
     </div>
   </footer>
 
-  <script src="assets/js/site.js?v=20261216-3" defer></script>
+  <script src="assets/js/site.js?v=20261217-1" defer></script>
 </body>
 </html>
