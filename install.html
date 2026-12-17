@@ -203,25 +203,25 @@
             <section class="install-section" id="offline" aria-labelledby="offline-title">
               <h2 id="offline-title"><span class="lang-zh" lang="zh-CN">离线安装（无外网）</span><span class="lang-en" lang="en">Offline install (air-gapped)</span></h2>
               <p>
-                <span class="lang-zh" lang="zh-CN">目标机器不能访问 npm、PyPI 或 GitHub 时，使用离线包。包内含 DitingAgent 0.1.13、全部 MCP 依赖、Trace Streamer、skills、安装脚本和安装 Prompt。</span>
-                <span class="lang-en" lang="en">Use the offline bundle when the target machine cannot reach npm, PyPI, or GitHub. It contains DitingAgent 0.1.13, all MCP dependencies, Trace Streamer, skills, installers, and an install prompt.</span>
+                <span class="lang-zh" lang="zh-CN">目标机器不能访问 npm、PyPI 或 GitHub 时，使用离线包。包内含 DitingAgent 0.1.14、全部 MCP 依赖、Trace Streamer、skills、安装脚本和安装 Prompt。</span>
+                <span class="lang-en" lang="en">Use the offline bundle when the target machine cannot reach npm, PyPI, or GitHub. It contains DitingAgent 0.1.14, all MCP dependencies, Trace Streamer, skills, installers, and an install prompt.</span>
               </p>
               <div class="requirements">
                 <div class="requirement">
                   <strong>macOS / Linux</strong>
-                  <p><a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/diting-agent-0.1.13-offline.tar.gz" target="_blank" rel="noopener noreferrer">diting-agent-0.1.13-offline.tar.gz ↓</a><br>
+                  <p><a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.14/diting-agent-0.1.14-offline.tar.gz" target="_blank" rel="noopener noreferrer">diting-agent-0.1.14-offline.tar.gz ↓</a><br>
                     <span class="lang-zh" lang="zh-CN">约 75 MB · GitHub Releases 直接下载</span>
                     <span class="lang-en" lang="en">About 75 MB · direct download from GitHub Releases</span><br>
-                    <span class="lang-zh" lang="zh-CN"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.tar.gz" target="_blank" rel="noopener noreferrer">GitCode 镜像（需登录）↗</a></span>
-                    <span class="lang-en" lang="en"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.tar.gz" target="_blank" rel="noopener noreferrer">GitCode mirror (sign-in required) ↗</a></span></p>
+                    <span class="lang-zh" lang="zh-CN"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.14-offline.tar.gz" target="_blank" rel="noopener noreferrer">GitCode 镜像（需登录）↗</a></span>
+                    <span class="lang-en" lang="en"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.14-offline.tar.gz" target="_blank" rel="noopener noreferrer">GitCode mirror (sign-in required) ↗</a></span></p>
                 </div>
                 <div class="requirement">
                   <strong>Windows</strong>
-                  <p><a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">diting-agent-0.1.13-offline.zip ↓</a><br>
+                  <p><a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.14/diting-agent-0.1.14-offline.zip" target="_blank" rel="noopener noreferrer">diting-agent-0.1.14-offline.zip ↓</a><br>
                     <span class="lang-zh" lang="zh-CN">约 75 MB · GitHub Releases 直接下载 · 使用包内 install.cmd（自动 Bypass 执行策略）</span>
                     <span class="lang-en" lang="en">About 75 MB · direct download from GitHub Releases · bundled install.cmd installer</span><br>
-                    <span class="lang-zh" lang="zh-CN"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">GitCode 镜像（需登录）↗</a></span>
-                    <span class="lang-en" lang="en"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.13-offline.zip" target="_blank" rel="noopener noreferrer">GitCode mirror (sign-in required) ↗</a></span></p>
+                    <span class="lang-zh" lang="zh-CN"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.14-offline.zip" target="_blank" rel="noopener noreferrer">GitCode 镜像（需登录）↗</a></span>
+                    <span class="lang-en" lang="en"><a href="https://gitcode.com/diting/DitingAgent/blob/main/dist/offline/diting-agent-0.1.14-offline.zip" target="_blank" rel="noopener noreferrer">GitCode mirror (sign-in required) ↗</a></span></p>
                 </div>
               </div>
               <div class="offline-agent">
@@ -233,8 +233,8 @@
                     </div>
                     <button class="copy-btn" type="button" data-copy="#offline-agent-prompt-zh"><span class="copy-default">复制提示词</span><span class="copy-done">已复制</span></button>
                   </div>
-                  <div class="offline-agent__prompt"><p id="offline-agent-prompt-zh">我给你的是 DitingAgent 0.1.13 离线安装包。请只使用包内文件，在无法访问外网的条件下完成安装。如果它是压缩包，请先解压；然后读取包内的 INSTALL-PROMPT.md，并遵循其中的步骤和硬性约束：确认 Python 3.12 或 3.13，使用当前系统的 install.sh 或 install.cmd 安装到默认的 ~/.diting/offline（Windows 为 %USERPROFILE%\.diting\offline），验证 diting-agent --version，并用 diting-agent setup --detect 识别当前宿主后注册 MCP；若未检测到已支持的宿主但当前环境是 MCP 客户端，改成 diting-agent setup --client generic，并把输出中的 mcpServers JSON 合并到该客户端的 MCP 配置。不要执行 npm install、不带 --no-index 的 pip install、git clone、curl、wget 或其他联网操作。缺少 Python 3.12/3.13 时请停止并如实报告；缺少 hdc 或 Command Line Tools 时也请说明。最后报告安装路径、版本、是否注册宿主和缺少的依赖，不要伪造成功。</p></div>
-                  <p class="offline-agent__foot">包内完整说明：<a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a></p>
+                  <div class="offline-agent__prompt"><p id="offline-agent-prompt-zh">我给你的是 DitingAgent 0.1.14 离线安装包。请只使用包内文件，在无法访问外网的条件下完成安装。如果它是压缩包，请先解压；然后读取包内的 INSTALL-PROMPT.md，并遵循其中的步骤和硬性约束：确认 Python 3.12 或 3.13，使用当前系统的 install.sh 或 install.cmd 安装到默认的 ~/.diting/offline（Windows 为 %USERPROFILE%\.diting\offline），验证 diting-agent --version，并用 diting-agent setup --detect 识别当前宿主后注册 MCP；若未检测到已支持的宿主但当前环境是 MCP 客户端，改成 diting-agent setup --client generic，并把输出中的 mcpServers JSON 合并到该客户端的 MCP 配置。不要执行 npm install、不带 --no-index 的 pip install、git clone、curl、wget 或其他联网操作。缺少 Python 3.12/3.13 时请停止并如实报告；缺少 hdc 或 Command Line Tools 时也请说明。最后报告安装路径、版本、是否注册宿主和缺少的依赖，不要伪造成功。</p></div>
+                  <p class="offline-agent__foot">包内完整说明：<a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.14/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a></p>
                 </div>
                 <div class="lang-en" lang="en">
                   <div class="offline-agent__head">
@@ -244,8 +244,8 @@
                     </div>
                     <button class="copy-btn" type="button" data-copy="#offline-agent-prompt-en"><span class="copy-default">Copy prompt</span><span class="copy-done">Copied</span></button>
                   </div>
-                  <div class="offline-agent__prompt"><p id="offline-agent-prompt-en">This is the DitingAgent 0.1.13 offline bundle. Use only files in the bundle and work without network access. If it is an archive, extract it first, then read the bundled INSTALL-PROMPT.md and follow its steps and constraints: confirm Python 3.12 or 3.13, run this OS's install.sh or install.cmd into the default ~/.diting/offline (on Windows, %USERPROFILE%\.diting\offline), verify diting-agent --version, and use diting-agent setup --detect to identify the current host before registering MCP; if no supported host is detected but this is an MCP client, use diting-agent setup --client generic and merge the printed mcpServers JSON into the client's MCP config. Do not run npm install, pip install without --no-index, git clone, curl, wget, or any other network operation. If Python 3.12 or 3.13 is missing, stop and report it honestly; also report missing hdc or Command Line Tools. Finally, report the install path, version, whether the host was registered, and any missing dependencies. Do not fake success.</p></div>
-                  <p class="offline-agent__foot">Full instructions inside the bundle: <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a></p>
+                  <div class="offline-agent__prompt"><p id="offline-agent-prompt-en">This is the DitingAgent 0.1.14 offline bundle. Use only files in the bundle and work without network access. If it is an archive, extract it first, then read the bundled INSTALL-PROMPT.md and follow its steps and constraints: confirm Python 3.12 or 3.13, run this OS's install.sh or install.cmd into the default ~/.diting/offline (on Windows, %USERPROFILE%\.diting\offline), verify diting-agent --version, and use diting-agent setup --detect to identify the current host before registering MCP; if no supported host is detected but this is an MCP client, use diting-agent setup --client generic and merge the printed mcpServers JSON into the client's MCP config. Do not run npm install, pip install without --no-index, git clone, curl, wget, or any other network operation. If Python 3.12 or 3.13 is missing, stop and report it honestly; also report missing hdc or Command Line Tools. Finally, report the install path, version, whether the host was registered, and any missing dependencies. Do not fake success.</p></div>
+                  <p class="offline-agent__foot">Full instructions inside the bundle: <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.14/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a></p>
                 </div>
               </div>
 
@@ -254,8 +254,8 @@
                   <span>terminal / bash</span>
                   <button class="copy-btn" type="button" data-copy="#offline-code"><span class="copy-default"><span class="lang-zh" lang="zh-CN">复制</span><span class="lang-en" lang="en">Copy</span></span><span class="copy-done"><span class="lang-zh" lang="zh-CN">已复制</span><span class="lang-en" lang="en">Copied</span></span></button>
                 </div>
-                <pre><code id="offline-code">tar -xzf diting-agent-0.1.13-offline.tar.gz
-cd diting-agent-0.1.13-offline
+                <pre><code id="offline-code">tar -xzf diting-agent-0.1.14-offline.tar.gz
+cd diting-agent-0.1.14-offline
 ./install.sh --prefix "$HOME/.diting/offline" --no-setup
 ~/.diting/offline/venv/bin/diting-agent setup --client dsh --yes</code></pre>
               </div>
@@ -266,8 +266,8 @@ cd diting-agent-0.1.13-offline
                     <span>PowerShell</span>
                     <button class="copy-btn" type="button" data-copy="#offline-windows-code"><span class="copy-default"><span class="lang-zh" lang="zh-CN">复制</span><span class="lang-en" lang="en">Copy</span></span><span class="copy-done"><span class="lang-zh" lang="zh-CN">已复制</span><span class="lang-en" lang="en">Copied</span></span></button>
                   </div>
-                  <pre><code id="offline-windows-code">Expand-Archive diting-agent-0.1.13-offline.zip -DestinationPath .
-cd diting-agent-0.1.13-offline
+                  <pre><code id="offline-windows-code">Expand-Archive diting-agent-0.1.14-offline.zip -DestinationPath .
+cd diting-agent-0.1.14-offline
 .\install.cmd -Prefix "$env:USERPROFILE\.diting\offline" -NoSetup
 &amp; "$env:USERPROFILE\.diting\offline\venv\Scripts\diting-agent.exe" setup --client dsh --yes</code></pre>
                 </div>
@@ -277,8 +277,8 @@ cd diting-agent-0.1.13-offline
                 <span class="lang-en" lang="en">If Windows reports <code>PSSecurityException</code> or “running scripts is disabled”, use <code>.\install.cmd</code>; alternatively run <code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1</code>.</span>
               </p>
               <p class="device-note">
-                <span class="lang-zh" lang="zh-CN">要求预先安装 Python 3.12 或 3.13。GitHub Releases 可直接下载，GitCode 镜像需要登录；请先在联网机器下载并用 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/SHA256SUMS-offline-0.1.13.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> 校验。离线包不包含 Python、hdc 和华为 Command Line Tools；安装阶段使用 <code>--no-index</code>，不会访问网络，也不需要 Node.js 或 npx。包内同时提供 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a> 和 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/README-OFFLINE.md" target="_blank" rel="noopener noreferrer">README-OFFLINE.md</a>；Windows 命令见上方。</span>
-                <span class="lang-en" lang="en">Requires Python 3.12 or 3.13 to be installed. GitHub release downloads need no sign-in; the GitCode mirror requires sign-in. Download and verify the bundle with <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/SHA256SUMS-offline-0.1.13.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> on a networked machine first. The bundle does not include Python, hdc, or Huawei Command Line Tools. Installation uses <code>--no-index</code> and does not reach the network; Node.js and npx are not required. The archive also includes <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a> and <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.13/README-OFFLINE.md" target="_blank" rel="noopener noreferrer">README-OFFLINE.md</a>; see the Windows commands above.</span>
+                <span class="lang-zh" lang="zh-CN">要求预先安装 Python 3.12 或 3.13。GitHub Releases 可直接下载，GitCode 镜像需要登录；请先在联网机器下载并用 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.14/SHA256SUMS-offline-0.1.14.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> 校验。离线包不包含 Python、hdc 和华为 Command Line Tools；安装阶段使用 <code>--no-index</code>，不会访问网络，也不需要 Node.js 或 npx。包内同时提供 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.14/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a> 和 <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.14/README-OFFLINE.md" target="_blank" rel="noopener noreferrer">README-OFFLINE.md</a>；Windows 命令见上方。</span>
+                <span class="lang-en" lang="en">Requires Python 3.12 or 3.13 to be installed. GitHub release downloads need no sign-in; the GitCode mirror requires sign-in. Download and verify the bundle with <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.14/SHA256SUMS-offline-0.1.14.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> on a networked machine first. The bundle does not include Python, hdc, or Huawei Command Line Tools. Installation uses <code>--no-index</code> and does not reach the network; Node.js and npx are not required. The archive also includes <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.14/INSTALL-PROMPT.md" target="_blank" rel="noopener noreferrer">INSTALL-PROMPT.md</a> and <a href="https://github.com/dt-hapo/dt-hapo.github.io/releases/download/offline-0.1.14/README-OFFLINE.md" target="_blank" rel="noopener noreferrer">README-OFFLINE.md</a>; see the Windows commands above.</span>
               </p>
             </section>
 
